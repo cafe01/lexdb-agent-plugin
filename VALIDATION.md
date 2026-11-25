@@ -53,3 +53,13 @@ O parâmetro lexical é consulta, substituindo texto por direção de Café em11
 Acrescentadas orientações de pesquisa (criar/listar/abrir), historico (lista/detalhe), link privado e associação opcional em buscar. Recuperar registros não reexecuta nem cobra; seleção/notas continuam fora do contrato. Três testes do pacote, ambas as skills e marketplace estrito passaram. Perfil0.3.0-dev gerado para4792 e instalado no Codex/Claude Code; skills no cache Codex são idênticas à fonte.
 
 Runtime Codex efêmero autenticado com lexdb:research reconheceu as cinco ferramentas e recuperou quatro registros da pesquisa de teste sem débito. Prova SDK/browser criou pesquisa, executou duas páginas e uma consulta sem associação e retomou com outro cliente; snapshots e cota conferidos. A atualização do feed/aviso foi verificada em desktop. Revisão visual móvel da aplicação permanece pendente por falha do controle de navegador; ver evidências da032 no portfólio privado. Nenhuma pesquisa jurídica conduzida pelo modelo foi alegada. O endpoint público de produção continua pendente; o perfil local funciona sem túnel.
+
+## Contrato v1 da busca em escala — 0.4.0
+
+25/11/2026. Produto/desenho: `LexDB/specs/151-busca-escala` no portfólio privado (`mcp.md`, "Contrato v1"; `plan.md`, decisão 5 e detalhes da T5). A skill `pesquisar-jurisprudencia` passou a ser a v2.1 medida na trilha 2 da avaliação, ajustada ao que o query-app expõe em `packages/query-app/mcp/contract.mjs` e `mcp/server.mjs` (branch `151-busca-escala`, `13605dae`).
+
+- Saíram `referencia: {processo}`, `busca_por_processo`, `naturezas` e `classes`, `bases_aplicadas` e os campos antigos de `ler` (`estado`, `fonte`, `conteudo`). Entraram `ramos`, `graus`, `cobertura`/`sem_busca`, `casou_em`, `dispositivo`, `iguais {n, tribunais}` ("pelo menos n, na vizinhança da página"), relaxamento declarado (`relaxado`, `relaxada`, `total_relaxada`, `facetas_sobre`), `indice`, `passagens` com `posicao`, leitura por `posicao`/`janela` e `estado_leitura`.
+- A v2.1 não tratava `pesquisa`, `historico` e a cota; a seção final da skill os mantém, porque o servidor os expõe.
+- `npm test` (três testes) e `claude plugin validate --strict` do marketplace e do plugin passaram. O `quick_validate.py` do skill-creator não rodou: falta o módulo `yaml` no Python do Mac.
+
+Não demonstrado: nenhuma chamada desta versão a um MCP do produto. O stack não foi levantado (a VM do Docker está sem RAM). A sessão do agente com a skill v2.1 pelo plugin local fica para a verificação ponta a ponta (T7). A skill `conectar-lexdb` já lista as cinco ferramentas e os parâmetros de `buscar` do v1 e não mudou.
