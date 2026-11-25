@@ -26,8 +26,9 @@ varia conforme o host. Não invente ferramentas, filtros ou campos.
 - Todos os termos soltos são exigidos. Também valem `"frase"`, `OR`, `AND`, `-exclusão` e parênteses. Se o E
   achar menos que `limite` documentos, a página se completa com os que casam só parte dos termos: esses itens vêm
   com `relaxado: true` e a resposta traz `relaxada: true` e `total_relaxada`. Trate esses itens como pistas.
-- Singular e plural não se casam: escreva `("dano moral" OR "danos morais")`. Sem isso, `total` e facetas
-  subcontam.
+- O plural regular casa com o singular (dano/danos, recurso/recursos). Não casam -al/-ais, -el/-éis, -il/-eis,
+  quase todo -ão/-ões (ação/ações, decisão/decisões) e palavras curtas (lei/leis): escreva
+  `("dano moral" OR "danos morais")`. Sem isso, `total` e facetas subcontam.
 - **Leia `total`, `facetas` e `cobertura` antes de paginar.** Elas vêm só na primeira página e contam documentos,
   inclusive ementas de modelo repetidas, refletindo o tamanho do acervo de cada tribunal. Muitos resultados pedem
   frase ou filtro. Poucos pedem menos termos ou `OR`. A faceta por tribunal mostra onde a questão é decidida; vá
