@@ -50,7 +50,7 @@ Ferramentas: `catalogo`, `buscar` e `ler` (o prefixo varia por host). Não inven
 - Termos soltos são todos exigidos. `"frase"` exige a sequência; `OR`, `AND`, `-exclusão` e parênteses valem.
 - Se o E achar pouco, a página se completa com itens que casam parte dos termos e vem `relaxada`: são pistas, não
   resultado. `ordem: "data"` nunca relaxa.
-- Escreva com acento (`negativação`). Singular e plural irregulares não se juntam: `("dano moral" OR "danos morais")`,
+- Singular e plural irregulares não se juntam: `("dano moral" OR "danos morais")`,
   `(decisão OR decisões)`.
 - Muitos resultados pedem frase ou filtro (`tribunais`, `ramos`, `graus`, `tipos`, `periodo {de, ate}`). Poucos pedem
   menos termos ou `OR`. Paginar (`proximo_cursor`, até 500) quase nunca compensa: reformule.
