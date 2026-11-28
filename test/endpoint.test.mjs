@@ -6,10 +6,17 @@ import { test } from 'node:test';
 import { configure, endpoint } from '../scripts/set-endpoint.mjs';
 import { prepareLocal } from '../scripts/prepare-local.mjs';
 
-test('rejects endpoints that could distribute credentials or a local-only target', () => {
+test('rejects endpoints that could distribute credentials or plain HTTP off loopback', () => {
   for (const value of [undefined, 'http://service.example/mcp', 'https://secret@service.example/mcp',
     'https://service.example/mcp?token=x', 'https://service.example/mcp#x', 'https://service.example/api',
-    'https://localhost/mcp', 'https://127.0.0.1/mcp']) assert.throws(() => endpoint(value));
+    'http://127.0.0.1:4192/mcp?key=lexdb_sk_x', 'http://user@127.0.0.1:4192/mcp', 'ftp://127.0.0.1/mcp'])
+    assert.throws(() => endpoint(value));
+});
+
+test('accepts public HTTPS and the local development endpoint', () => {
+  assert.equal(endpoint('https://service.example/mcp'), 'https://service.example/mcp');
+  assert.equal(endpoint('http://127.0.0.1:4192/mcp'), 'http://127.0.0.1:4192/mcp');
+  assert.equal(endpoint('http://localhost:4192/mcp'), 'http://localhost:4192/mcp');
 });
 
 test('reconfigures the actual package without touching its transport or adding credentials', async t => {

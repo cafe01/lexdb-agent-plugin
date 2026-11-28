@@ -1,79 +1,97 @@
 ---
 name: pesquisar-jurisprudencia
-description: Pesquise jurisprudência brasileira pelo LexDB para uma questão jurídica ou fundamentação, com catálogo, busca lexical e leitura focada. Use quando as ferramentas MCP do LexDB estiverem disponíveis. A skill não conduz o caso nem redige a peça.
+description: Pesquise jurisprudência brasileira pelo LexDB para uma questão jurídica, uma fundamentação ou a revisão de citações, com catálogo, busca lexical e leitura focada. Use quando as ferramentas MCP do LexDB estiverem disponíveis. A skill não conduz o caso nem redige a peça pelo usuário.
 ---
 
 # Pesquisar jurisprudência com o LexDB
 
-Use só as ferramentas que o servidor LexDB anunciar: `catalogo`, `buscar`, `ler`, `pesquisa` e `historico`. O prefixo
-varia conforme o host. Não invente ferramentas, filtros ou campos.
+Ferramentas: `catalogo`, `buscar` e `ler` (o prefixo varia por host). Não invente ferramenta, filtro ou campo.
 
-## 1. Delimite antes de buscar
+## O método
 
-- Escreva para você a questão, a parte, o tribunal do caso e a data de corte.
-- Chame `catalogo` com o recorte uma vez por pesquisa. Ele diz quais tribunais e períodos o acervo cobre, o que
-  significa a data em cada base, quais tribunais estão `sem_busca` e se teses e súmulas estão cobertas
-  (`precedentes`). Uma busca vazia num tribunal sem cobertura não prova nada.
-- Filtros de `buscar` e `catalogo`: `tribunais`, `ramos`, `graus`, `tipos` e `periodo {de, ate}` (AAAA-MM-DD,
-  inclusivo). Use os valores que o catálogo mostra. `referencia {base, id_nativo}` localiza um ato exato pelos
-  `metadados` de `ler`.
+1. **Delimite.** Escreva para você a questão, a parte, o tribunal do caso e a data de corte. Chame `catalogo` uma
+   vez por pesquisa: sem filtro dá uma linha por tribunal (`data`: `j` julgamento, `p` publicação, `j87` misto); com
+   `tribunais`, o recorte servido e os campos que a fonte dá. Tribunal fora do acervo não se prova por busca vazia.
+2. **Comece pelo vinculante.** Busque súmula, tema repetitivo, repercussão geral, IRDR ou IAC sobre a questão no
+   tribunal superior competente (`"Tema 1234"`, `"recurso repetitivo"`, `"repercussão geral"`, `súmula`) e leia o
+   acórdão que fixa a tese. O acervo não diz a situação de hoje do precedente (cancelado, revisto, afetado com
+   suspensão): diga isso ao usuário e indique a página oficial do tribunal para confirmar.
+   <!-- fatia 3: este passo passa a usar a ferramenta de precedentes (tese, situação, afetação, suspensão). -->
+3. **Veja a distribuição antes de ler.** `buscar` com `limite: 0` devolve só `facetas` (total, tribunal, ano, tipo);
+   `facetas: true` traz a distribuição junto com os itens. Elas contam documentos com todos os termos. Vá ao
+   tribunal do caso e, nos itens, ao órgão que vai julgar (`orgao`, onde a fonte dá).
+   <!-- fatia 4: filtros e facetas de órgão, classe e relator. -->
+4. **Escreva como o tribunal escreve** (abaixo).
+5. **Leia focado** e confirme que a passagem é fundamento adotado (abaixo).
+6. **Procure o contrário, de propósito.** Uma busca com os termos da tese oposta (`-` para tirar o que polui), no
+   mesmo tribunal e no superior. Divergência entre órgãos é informação, não ruído.
+7. **Confira cada citação antes de entregar**: `ler` pelo id e `ler` com `consulta` do trecho citado. Confira
+   tribunal, órgão, classe, número, relator e data contra `metadados`; use a `citacao` pronta. Citação que não nasceu
+   no LexDB (peça alheia, modelo antigo, memória do modelo): procure pelo número entre aspas e por termos da ementa.
+   Se não achar, diga "não encontrado no acervo" e a cobertura daquele tribunal, nunca "inexistente".
+   <!-- fatia 4: este passo passa a usar a ferramenta de conferência por número e trecho. -->
+8. **Cite poucos, fortes e diferentes entre si**: de dois a quatro por ponto central, de órgãos, graus ou posições
+   diferentes. Itens com `iguais` alto são ementa de modelo: uma posição só, com a contagem.
+9. **Saiba o que vincula quem** (abaixo).
+10. **Pare quando a questão estiver sustentada.** Mais buscas por citações equivalentes custam cota e contexto.
 
-## 2. Busque como o tribunal escreve
+## As duas variantes
 
-- O LexDB busca palavras, não sentidos. Use os termos que a ementa usaria, não a pergunta do cliente:
-  - bom: `"plano de saúde" (negativa OR recusa) "home care"`;
-  - ruim: uma frase de petição com 12 palavras.
-- Todos os termos soltos são exigidos. Também valem `"frase"`, `OR`, `AND`, `-exclusão` e parênteses. Se o E
-  achar menos que `limite` documentos, a página se completa com os que casam só parte dos termos: esses itens vêm
-  com `relaxado: true` e a resposta traz `relaxada: true` e `total_relaxada`. Trate esses itens como pistas.
-- O plural regular casa com o singular (dano/danos, recurso/recursos). Não casam -al/-ais, -el/-éis, -il/-eis,
-  quase todo -ão/-ões (ação/ações, decisão/decisões) e palavras curtas (lei/leis): escreva
-  `("dano moral" OR "danos morais")`. Sem isso, `total` e facetas subcontam.
-- **Leia `total`, `facetas` e `cobertura` antes de paginar.** Elas vêm só na primeira página e contam documentos,
-  inclusive ementas de modelo repetidas, refletindo o tamanho do acervo de cada tribunal. Muitos resultados pedem
-  frase ou filtro. Poucos pedem menos termos ou `OR`. A faceta por tribunal mostra onde a questão é decidida; vá
-  direto a esse tribunal. Na busca relaxada, `facetas_sobre: "relaxada"` avisa que as facetas contam o OU.
-- Cada item traz `trecho` (a melhor passagem, termos entre ⟦ ⟧, com o `papel` de onde veio), `casou_em` e o início
-  do `dispositivo`. Casar só em `fundamentacao` costuma ser citação incidental. Prefira itens que casam na ementa
-  ou no dispositivo. `corpo` é texto não segmentado: confira com `ler`.
-- `iguais {n, tribunais}` diz que há pelo menos n outros documentos com a mesma ementa, na vizinhança da página.
-  n alto indica ementa de modelo, ou seja, posição repetida do mesmo órgão. Conte isso como **uma** posição, não
-  como n precedentes.
-- Paginar quase nunca compensa: reformule. Se paginar, envie `proximo_cursor` como `cursor` com os mesmos
-  `consulta`, `filtros`, `ordem` e `limite` (padrão 10, até 50). A lista para em 500 resultados.
-- `ordem: "data"` nunca relaxa. Sem `consulta`, a busca lista o recorte por data.
+- **Advogado.** A tese vem antes. A pesquisa a sustenta ou a contradiz; o contrário encontrado no passo 6 é o que a
+  outra parte vai citar, e a peça precisa responder a ele ou distingui-lo.
+- **Juiz e assessoria.** O vinculante e a suspensão são o primeiro passo, antes de qualquer acórdão: processo afetado
+  com suspensão não se julga. A distribuição do tribunal e do órgão serve à fundamentação: ao invocar precedente,
+  mostre que o caso se ajusta a ele; ao afastar, mostre a distinção ou a superação (CPC, art. 489, § 1º, V e VI).
 
-## 3. Leia focado e decida
+## Escreva como o tribunal escreve
 
-- `ler` sem `partes` traz ementa, dispositivo e o `indice` das partes com o tamanho. Basta para decidir se o
-  julgado serve.
-- Para conferir um fundamento, use `ler` com `consulta`: devolve até 5 passagens onde os termos aparecem, com
-  `papel` e `posicao`. Para ler em volta de uma passagem, use `ler` com `partes` de um só papel e essa `posicao`
-  (`janela` padrão de 2000 caracteres).
-- Abra `fundamentacao` ou `integra` só quando precisar dos fatos ou da razão de decidir. Se `estado_leitura` vier
-  `em_preparacao`, a íntegra ainda não está pronta; não atribua ao julgado o que não leu.
-- Antes de usar um julgado, confirme que a passagem é fundamento adotado, e não alegação de parte, transcrição de
-  outro julgado ou voto vencido. As ferramentas não marcam voto vencido: confira no contexto da passagem.
+- A busca é lexical: palavras, não sentidos. Use os termos da ementa, não a pergunta do cliente.
+  Bom: `"plano de saúde" (negativa OR recusa) "home care"`. Ruim: uma frase de petição com doze palavras.
+- Termos soltos são todos exigidos. `"frase"` exige a sequência; `OR`, `AND`, `-exclusão` e parênteses valem.
+- Se o E achar pouco, a página se completa com itens que casam parte dos termos e vem `relaxada`: são pistas, não
+  resultado. `ordem: "data"` nunca relaxa.
+- Escreva com acento (`negativação`). Singular e plural irregulares não se juntam: `("dano moral" OR "danos morais")`,
+  `(decisão OR decisões)`.
+- Muitos resultados pedem frase ou filtro (`tribunais`, `ramos`, `graus`, `tipos`, `periodo {de, ate}`). Poucos pedem
+  menos termos ou `OR`. Paginar (`proximo_cursor`, até 500) quase nunca compensa: reformule.
+- Casar só em `voto` ou `corpo` (`casou_em`) costuma ser citação incidental; prefira o que casa na ementa ou no
+  dispositivo.
 
-## 4. Cite com critério
+## Leia focado
 
-- **Cite só o que sustenta ou contradiz diretamente a questão do encargo.** Um julgado do mesmo campo que não
-  enfrenta a questão não entra, por mais que tenha aparecido.
-- Prefira poucos julgados fortes e diferentes entre si (tribunais e graus diferentes, posições opostas) a muitos
-  iguais. Para cada ponto central, de dois a quatro bastam. Junte os de ementa igual num só, com a contagem.
-- Separe o que foi lido (`ler`) do que só apareceu na busca. Este último não é autoridade conferida.
-- Para cada citado, dê tribunal, data e id do LexDB, e diga em uma linha o que ele decide. `ler` traz em
-  `metadados` o `id_nativo` e a `url_oficial` quando a fonte dá; não invente endereço, relator ou teor.
-- Diga o que o acervo não cobre. Não conclua que algo não existe porque não apareceu.
+- `ler` sem `partes` traz ementa, dispositivo e o índice das `secoes` com o tamanho. Basta para decidir se serve.
+- `ler` com `consulta` devolve até cinco passagens, cada uma com `papel` e `posicao`. Para ler em volta, `ler` com
+  `posicao` (e `janela`, padrão 2000). `partes` (`relatorio`, `voto`, `voto_vencido`, `integra`…) só quando precisar dos
+  fatos ou da razão de decidir; texto longo vem em `pagina`.
+- Fundamento adotado não é alegação de parte, transcrição de outro julgado nem voto vencido. O papel `voto_vencido`
+  só aparece onde o texto foi segmentado; em `outro` ou `corpo`, confira pelo contexto.
 
-## 5. Pesquisa, histórico e custo
+## O que vincula quem
 
-- Para organizar um trabalho, crie `pesquisa({"acao":"criar","titulo":"..."})` e envie o id no campo `pesquisa` de
-  cada `buscar`, inclusive nas páginas por cursor. Retome com `acao` `listar` ou `abrir`. Não crie uma pesquisa para
-  cada pergunta.
-- Antes de repetir uma busca, consulte `historico` (por `pesquisa`, ou `registro` para a resposta original). Ele não
-  reexecuta nem cobra.
-- Cada `buscar`, inclusive página por cursor, conta na cota do plano. `ler`, `catalogo`, `pesquisa` e `historico`
-  são livres. Ao esgotar a cota, mostre o link de planos recebido e deixe a decisão com o usuário.
-- Cada chamada custa contexto. Pare quando a questão estiver sustentada; não busque mais só para acumular citações
-  equivalentes.
+- Vinculam todos os juízes e tribunais: súmula vinculante e controle concentrado do STF; tese de repercussão geral,
+  de recurso repetitivo do STJ ou do TST, de IAC e de IRDR (CPC, art. 927, I a III); a do IRDR, no território do
+  tribunal que a fixou.
+- Devem ser observados: súmulas do STF em matéria constitucional e do STJ em matéria infraconstitucional e a orientação do plenário ou do órgão
+  especial a que o juiz está vinculado (art. 927, IV e V). Súmulas e OJs do TST orientam a Justiça do Trabalho.
+- Acórdão de turma ou câmara persuade; não vincula. Turma recursal não vincula a justiça comum; a TNU uniformiza nos
+  juizados federais.
+- Decisão monocrática (`tipo: monocratica`) pesa menos que o colegiado e não forma precedente.
+
+## Duas mentes
+
+Para peça ou fundamentação que vai ser entregue, separe quem escreve de quem confere. Se o host tiver subagentes,
+use dois; se não, faça a revisão como uma passada separada, depois da minuta.
+
+- **A primeira** segue o método e redige. Entrega a minuta e uma lista: para cada citação, id do LexDB, tribunal,
+  órgão, número, data, a passagem lida e o que ela decide em uma linha.
+- **A segunda** recebe só a minuta e a lista, não o raciocínio. Refaz o passo 7 em cada citação, confere que a
+  passagem é fundamento adotado e se o julgado enfrenta a questão, faz uma busca pelo contrário e devolve só as
+  divergências.
+
+## Na entrega
+
+- Separe o que foi lido do que só apareceu na busca; este não é autoridade conferida.
+- Para cada citado: tribunal, órgão, número, data, id do LexDB e o que decide. Não invente relator, endereço ou teor.
+- Diga o que o acervo não cobre. Ausência na busca não prova ausência na jurisprudência.
+- `buscar` conta na cota (a página seguinte, o vazio e a mesma consulta repetida em 60 minutos não contam); `ler` e
+  `catalogo` são livres.

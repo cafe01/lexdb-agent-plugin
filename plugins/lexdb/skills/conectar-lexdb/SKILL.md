@@ -5,16 +5,45 @@ description: Conecte a conta LexDB e confira o acesso ao MCP quando o usuário p
 
 # Começar com o LexDB
 
-O plugin fornece o servidor MCP remoto `lexdb`. Localize suas ferramentas no ambiente; o prefixo pode variar por plataforma. Não peça ao usuário para criar outro conector se este plugin já estiver instalado.
+O plugin declara o servidor MCP `lexdb`; o host dá o prefixo das ferramentas. Não peça ao usuário outro conector se o
+plugin já está instalado.
 
-Chame `catalogo` para conferir acesso. Se o host solicitar autenticação, conduza a entrada e o consentimento pelo fluxo OAuth oferecido por ele. O usuário entra na conta LexDB; a conta gratuita pode ser criada nessa entrada. Não peça senha, link de entrada ou token na conversa, nem copie credenciais para arquivos do plugin.
+## Conectar
 
-Se as ferramentas não estiverem disponíveis, diferencie plugin ausente/desativado de conta não autorizada. Oriente a ativação ou nova sessão que o host exigir; não alegue conexão concluída sem uma chamada bem-sucedida. Erro de rede não se resolve criando mais contas ou comprando um plano.
+- Chame `catalogo` para conferir o acesso. Se o host pedir autorização, siga o fluxo OAuth dele: o usuário entra na
+  conta LexDB no navegador e aprova o acesso. No Claude Code, o usuário roda `/mcp` ou
+  `claude mcp login plugin:lexdb:lexdb`.
+- **Nunca manipule credenciais.** Não peça senha, token, código ou chave na conversa, não leia nem escreva arquivos
+  de credencial e não copie chave para arquivo do plugin. Se o usuário colar uma chave, diga para revogá-la em
+  `/conta` e criar outra.
+- Não declare a conexão feita sem uma chamada bem-sucedida.
 
-Confira a superfície carregada: as ferramentas são `catalogo`, `buscar`, `ler`, `pesquisa` e `historico`. A busca aceita `consulta`, `filtros`, `ordem`, `limite`, `cursor` e o UUID opcional `pesquisa`. Se o host anunciar outra assinatura, atualize o plugin/conector e recarregue o host; não adapte chamadas a um contrato antigo.
+## Desenvolvimento local
 
-Com o catálogo recebido, informe que a conexão funciona e ofereça começar pela questão de pesquisa do usuário. Use a skill de pesquisa do plugin, se disponível, para planejar a consulta. Se ele pedir apenas um teste, use uma busca simples no recorte informado pelo catálogo e leia um resultado; deixe claro quando a busca não retornar candidatos. Não invente um resultado para demonstrar o acesso.
+Nesta versão o servidor roda na máquina, em `http://127.0.0.1:<porta>/mcp` (a do compose é 4192). Há dois caminhos,
+ambos feitos pelo usuário:
 
-As buscas, inclusive páginas por cursor, consomem a franquia da conta. Catálogo e leitura não consomem. Uma conta pode ser usada em mais de um assistente, com consumo compartilhado. Ao atingir a cota, explique o retorno do serviço e apresente o link de planos fornecido; não tente contornar o limite com outra conta ou repetição automática.
+- **OAuth local**: o mesmo fluxo acima, contra o servidor local.
+- **Chave de API** `lexdb_sk_…`, criada em `/conta` do servidor local e posta pelo próprio usuário na configuração do
+  host como `Authorization: Bearer`, fora da conversa.
 
-A conta permite criar e retomar pesquisas privadas e acompanhar o histórico no navegador. Quando houver um trabalho a organizar, use pesquisa com acao criar/listar/abrir e entregue o link recebido. Não imponha uma pesquisa a cada pergunta: buscar sem pesquisa continua válido e fica no histórico geral. Retomar e abrir registros são gratuitos; não execute novamente uma busca apenas para lembrar sua resposta.
+Se a chamada falhar por rede, o servidor não está rodando ou a porta é outra: diga isso. Erro de rede não se resolve
+criando conta, trocando chave ou assinando plano.
+
+## Conferir a superfície
+
+As ferramentas são `catalogo`, `buscar` e `ler`. Se o host anunciar outras (`pesquisa`, `historico`) ou outra
+assinatura, o plugin ou o servidor está desatualizado: oriente atualizar e recarregar o host; não adapte chamadas a
+um contrato antigo.
+
+## Depois do catálogo
+
+Diga que a conexão funciona, quantos tribunais o acervo cobre, e ofereça começar pela questão do usuário com a skill
+`pesquisar-jurisprudencia`. Num teste, faça uma busca simples num tribunal coberto e leia um resultado; se vier vazio,
+diga que veio vazio. Não invente resultado.
+
+## Cota
+
+`buscar` conta uma consulta; não contam a página seguinte por cursor, o resultado vazio, a mesma consulta repetida
+em 60 minutos, `ler` e `catalogo`. Com a cota esgotada, o servidor recusa com `cota_esgotada` e o link de planos:
+mostre o link e deixe a decisão com o usuário. Não contorne com outra conta nem com repetição automática.

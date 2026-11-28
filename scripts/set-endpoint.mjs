@@ -2,12 +2,17 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+export const LOOPBACK = ['localhost', '127.0.0.1', '[::1]'];
+
+// Destino do MCP: HTTPS público, ou loopback (HTTP ou HTTPS) para o desenvolvimento local do núcleo.
+// Nunca credenciais, query ou fragmento; o caminho é sempre /mcp.
 export function endpoint(value) {
   const url = new URL(value);
-  if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash || url.pathname !== '/mcp') {
-    throw new Error('Informe uma URL HTTPS sem credenciais, query ou fragmento, com caminho /mcp.');
+  const local = LOOPBACK.includes(url.hostname);
+  if (!(url.protocol === 'https:' || (local && url.protocol === 'http:'))
+    || url.username || url.password || url.search || url.hash || url.pathname !== '/mcp') {
+    throw new Error('Informe uma URL HTTPS (ou HTTP de loopback) sem credenciais, query ou fragmento, com caminho /mcp.');
   }
-  if (['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)) throw new Error('O MCP distribuído precisa ser alcançável pelo cliente.');
   return url.href;
 }
 

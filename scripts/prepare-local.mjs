@@ -1,10 +1,11 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LOOPBACK } from './set-endpoint.mjs';
 
-export async function prepareLocal(root, value = 'http://127.0.0.1:4692/mcp') {
+export async function prepareLocal(root, value = 'http://127.0.0.1:4192/mcp') {
   const url = new URL(value);
-  if (!['http:', 'https:'].includes(url.protocol) || !['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)
+  if (!['http:', 'https:'].includes(url.protocol) || !LOOPBACK.includes(url.hostname)
     || url.username || url.password || url.search || url.hash || url.pathname !== '/mcp') {
     throw new Error('O perfil local exige URL de loopback, sem credenciais, query ou fragmento, com caminho /mcp.');
   }
@@ -19,7 +20,7 @@ export async function prepareLocal(root, value = 'http://127.0.0.1:4692/mcp') {
   for (const platform of ['.claude-plugin', '.codex-plugin']) {
     const path = resolve(target, 'plugins/lexdb', platform, 'plugin.json');
     const manifest = JSON.parse(await readFile(path, 'utf8'));
-    manifest.version += '-dev';
+    if (!manifest.version.endsWith('-dev')) manifest.version += '-dev';
     await writeFile(path, JSON.stringify(manifest, null, 2) + '\n');
   }
   return target;
