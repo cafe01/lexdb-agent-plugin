@@ -9,11 +9,19 @@ Ferramentas: `catalogo`, `buscar` e `ler` (o prefixo varia por host). Não inven
 
 ## O método
 
-1. **Delimite.** Escreva para você a questão, a parte, o tribunal do caso e a data de corte. Chame `catalogo` uma
-   vez por pesquisa: sem filtro dá uma linha por tribunal (`data`: `j` julgamento, `p` publicação, `j87` misto); com
-   `tribunais`, o recorte servido e os campos que a fonte dá. Tribunal fora do acervo não se prova por busca vazia.
+1. **Delimite e escolha os tribunais.** Escreva para você a questão, a parte, o tribunal do caso e a data de corte.
+   Chame `catalogo` uma vez por pesquisa: sem filtro dá uma linha por tribunal com o `ramo` (`data`: `j` julgamento,
+   `p` publicação, `j87` misto); com `tribunais`, o recorte servido e os campos que a fonte dá. Tribunal fora do
+   acervo não se prova por busca vazia.
+   `buscar` exige `filtros.tribunais`, e não há busca no acervo inteiro. Escolha antes de buscar:
+   - o tribunal do caso;
+   - os superiores do ramo: STJ na justiça estadual e na federal, TST no trabalho, TSE no eleitoral, STM no militar;
+   - o STF.
+
+   Para ver como decidem outros tribunais do mesmo ramo, nomeie-os também (os TJs, os TRFs ou os TRTs, pelo `ramo` do
+   `catalogo`). Cada tribunal a mais custa tempo; o ramo inteiro só quando a questão pede o panorama.
 2. **Comece pelo vinculante.** Busque súmula, tema repetitivo, repercussão geral, IRDR ou IAC sobre a questão no
-   tribunal superior competente (`"Tema 1234"`, `"recurso repetitivo"`, `"repercussão geral"`, `súmula`) e leia o
+   tribunal superior competente, nomeado em `tribunais` (`"Tema 1234"`, `"recurso repetitivo"`, `"repercussão geral"`, `súmula`), e leia o
    acórdão que fixa a tese. O acervo não diz a situação de hoje do precedente (cancelado, revisto, afetado com
    suspensão): diga isso ao usuário e indique a página oficial do tribunal para confirmar.
    <!-- fatia 3: este passo passa a usar a ferramenta de precedentes (tese, situação, afetação, suspensão). -->
@@ -52,8 +60,8 @@ Ferramentas: `catalogo`, `buscar` e `ler` (o prefixo varia por host). Não inven
   resultado. `ordem: "data"` nunca relaxa.
 - Singular e plural irregulares não se juntam: `("dano moral" OR "danos morais")`,
   `(decisão OR decisões)`.
-- Muitos resultados pedem frase ou filtro (`tribunais`, `ramos`, `graus`, `tipos`, `periodo {de, ate}`). Poucos pedem
-  menos termos ou `OR`. Paginar (`proximo_cursor`, até 500) quase nunca compensa: reformule.
+- Muitos resultados pedem frase, menos tribunais ou filtro (`graus`, `tipos`, `periodo {de, ate}`). Poucos pedem
+  menos termos, `OR` ou mais tribunais do ramo. `ramos` não é filtro de `buscar`: o ramo serve para escolher as siglas. Paginar (`proximo_cursor`, até 500) quase nunca compensa: reformule.
 - Casar só em `voto` ou `corpo` (`casou_em`) costuma ser citação incidental; prefira o que casa na ementa ou no
   dispositivo.
 
@@ -93,5 +101,5 @@ use dois; se não, faça a revisão como uma passada separada, depois da minuta.
 - Separe o que foi lido do que só apareceu na busca; este não é autoridade conferida.
 - Para cada citado: tribunal, órgão, número, data, id do LexDB e o que decide. Não invente relator, endereço ou teor.
 - Diga o que o acervo não cobre. Ausência na busca não prova ausência na jurisprudência.
-- `buscar` conta na cota (a página seguinte, o vazio e a mesma consulta repetida em 60 minutos não contam); `ler` e
-  `catalogo` são livres.
+- `buscar` conta na cota (a página seguinte, o vazio, a mesma consulta repetida em 60 minutos e a chamada sem
+  `tribunais`, que volta como erro, não contam); `ler` e `catalogo` são livres.
