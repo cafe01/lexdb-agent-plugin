@@ -2,7 +2,7 @@
   "mcpServers": {
     "lexdb": {
       "type": "http",
-      "url": "http://127.0.0.1:4192/mcp"
+      "url": "https://lexdb-bancada.uaru-pound.ts.net/mcp"
     }
   }
 }

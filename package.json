@@ -1,6 +1,6 @@
 {
   "name": "lexdb-agent-plugin",
-  "version": "0.5.1-dev",
+  "version": "0.5.2-dev",
   "private": true,
   "type": "module",
   "scripts": {

@@ -9,10 +9,10 @@ Esta versão acompanha o núcleo do LexDB: três ferramentas (`catalogo`, `busca
 teto de 16 mil caracteres por resposta. `pesquisa` e `historico` deixaram de ser ferramentas: o servidor registra as
 chamadas e o painel da conta mostra o histórico.
 
-**Ainda não há servidor público.** O núcleo se testa localmente: o MCP declarado em
-[`plugins/lexdb/.mcp.json`](plugins/lexdb/.mcp.json) é `http://127.0.0.1:4192/mcp`, a porta do serviço `query` no
-compose do LexDB. O plugin não instala servidor, banco ou mineração; o servidor local precisa estar rodando. O endereço
-público entra quando houver servidor de produção.
+**Ainda não há servidor público.** O MCP declarado em [`plugins/lexdb/.mcp.json`](plugins/lexdb/.mcp.json) é a
+bancada de testes na AWS, `https://lexdb-bancada.uaru-pound.ts.net/mcp`, alcançável só por quem está na tailnet
+(Tailscale). Para o servidor local do compose, use `npm run prepare:local -- http://127.0.0.1:4192/mcp`. O plugin não
+instala servidor, banco ou mineração. O endereço público entra quando houver servidor de produção.
 
 ## O que é instalado
 
