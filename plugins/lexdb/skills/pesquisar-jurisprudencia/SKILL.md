@@ -1,6 +1,6 @@
 ---
 name: pesquisar-jurisprudencia
-description: Pesquise jurisprudência brasileira pelo LexDB para uma questão jurídica, uma fundamentação ou a revisão de citações, com catálogo, busca lexical e leitura focada. Use quando as ferramentas MCP do LexDB estiverem disponíveis. A skill não conduz o caso nem redige a peça pelo usuário.
+description: Pesquise jurisprudência brasileira pelo LexDB para uma questão jurídica ou uma fundamentação, com catálogo, busca lexical e leitura focada, e entregue uma nota de pesquisa conferida. Use quando as ferramentas MCP do LexDB estiverem disponíveis. Para o caso, a peça e as citações de um texto há skills próprias (entender-caso, produzir-peca, conferir-citacoes).
 ---
 
 # Pesquisar jurisprudência com o LexDB
@@ -35,8 +35,8 @@ Ferramentas: `catalogo`, `buscar` e `ler` (o prefixo varia por host). Não inven
    mesmo tribunal e no superior. Divergência entre órgãos é informação, não ruído.
 7. **Confira cada citação antes de entregar**: `ler` pelo id e `ler` com `consulta` do trecho citado. Confira
    tribunal, órgão, classe, número, relator e data contra `metadados`; use a `citacao` pronta. Citação que não nasceu
-   no LexDB (peça alheia, modelo antigo, memória do modelo): procure pelo número entre aspas e por termos da ementa.
-   Se não achar, diga "não encontrado no acervo" e a cobertura daquele tribunal, nunca "inexistente".
+   no LexDB (peça alheia, modelo antigo, memória do modelo) se confere com `conferir-citacoes`. Se não achar, diga
+   "não encontrado no acervo" e a cobertura daquele tribunal, nunca "inexistente".
    <!-- fatia 4: este passo passa a usar a ferramenta de conferência por número e trecho. -->
 8. **Cite poucos, fortes e diferentes entre si**: de dois a quatro por ponto central, de órgãos, graus ou posições
    diferentes. Itens com `iguais` alto são ementa de modelo: uma posição só, com a contagem.
@@ -97,6 +97,11 @@ use dois; se não, faça a revisão como uma passada separada, depois da minuta.
   divergências.
 
 ## Na entrega
+
+Quando o pedido é a pesquisa em si, entregue uma nota em Markdown. Abra com a resposta direta à questão; depois, na
+medida do necessário: a questão, o recorte (tribunais, período, data de corte) e as premissas; os fundamentos, com a
+referência junto à afirmação que sustentam; os contrapontos e as distinções que podem mudar a conclusão; a conclusão
+prática e o que depende de informação que falta. Atue pela parte, se houver uma, sem esconder o que a contraria.
 
 - Separe o que foi lido do que só apareceu na busca; este não é autoridade conferida.
 - Para cada citado: tribunal, órgão, número, data, id do LexDB e o que decide. Não invente relator, endereço ou teor.

@@ -1,7 +1,7 @@
 {
   "name": "lexdb",
-  "version": "0.5.2-dev",
-  "description": "Jurisprudência brasileira para pesquisar, ler e fundamentar com fontes do LexDB.",
+  "version": "0.6.0-dev",
+  "description": "Jurisprudência brasileira e o ofício do advogado: entender o caso, pesquisar, minutar, conferir citações e explicar ao cliente, com fontes do LexDB.",
   "author": {
     "name": "Café"
   },

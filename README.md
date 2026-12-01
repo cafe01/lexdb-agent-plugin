@@ -3,7 +3,7 @@
 Plugin `lexdb`: a conexão ao MCP do LexDB e as skills para pesquisar jurisprudência brasileira, ler os fundamentos e
 conferir as citações. Claude e ChatGPT/Codex usam o mesmo conteúdo; os manifestos atendem a cada formato.
 
-## Versão 0.5.0-dev: o núcleo
+## Versão 0.6.0-dev: o núcleo e o ofício
 
 Esta versão acompanha o núcleo do LexDB: três ferramentas (`catalogo`, `buscar` e `ler`) sobre o banco novo, com
 teto de 16 mil caracteres por resposta. `pesquisa` e `historico` deixaram de ser ferramentas: o servidor registra as
@@ -16,10 +16,21 @@ instala servidor, banco ou mineração. O endereço público entra quando houver
 
 ## O que é instalado
 
+O servidor entrega fatos; as skills ensinam o ofício. Desde a 0.6.0-dev o plugin traz, além do método de pesquisa, o
+trabalho do advogado sobre o caso e a peça.
+
 - **`conectar-lexdb`**: autorizar a conta pelo fluxo do host, conferir o catálogo e começar.
 - **`pesquisar-jurisprudencia`**: o método de pesquisa (delimitar, começar pelo vinculante, ver a distribuição, escrever
   como o tribunal escreve, ler focado, procurar o contrário, conferir, citar pouco e forte, saber o que vincula quem,
-  parar), as variantes do advogado e do juiz, e o fluxo com duas mentes, uma que redige e outra que confere.
+  parar), as variantes do advogado e do juiz, o fluxo com duas mentes e a nota de pesquisa.
+- **`conferir-citacoes`**: cada julgado citado numa peça, própria ou alheia, contra o acervo: confere, diverge, não
+  encontrado ou fora da cobertura. Nunca "inexistente".
+- **`entender-caso`**: os documentos do caso reconstruídos em cronologia, posições, provas, decisões, controvérsias e
+  lacunas, cada afirmação com a referência que a reencontra.
+- **`produzir-peca`**: a minuta do ato pedido, pela parte, com as provas do caso, a jurisprudência lida e conferida, e
+  as três conferências (provas, citações, pedidos) antes de entregar.
+- **`explicar-ao-cliente`**: o caso em linguagem comum, fiel aos documentos, sem prometer resultado, com as referências
+  à parte para a advogada.
 - **MCP `lexdb`**: `catalogo`, `buscar` e `ler`.
 
 O pacote não traz chave, token ou credencial. O acesso é por OAuth do host ou, no desenvolvimento local, por uma chave
@@ -34,7 +45,7 @@ claude mcp login plugin:lexdb:lexdb
 ```
 
 Para o checkout local, use o caminho absoluto no lugar de `cafe01/lexdb-agent-plugin`. As skills aparecem como
-`/lexdb:conectar-lexdb` e `/lexdb:pesquisar-jurisprudencia`.
+`/lexdb:<nome>`, por exemplo `/lexdb:conferir-citacoes`.
 
 ## Instalar no Codex
 

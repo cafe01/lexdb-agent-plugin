@@ -1,0 +1,70 @@
+---
+name: produzir-peca
+description: Minute a peça processual encomendada pela advogada — inicial, contestação, réplica, recurso, contrarrazões, manifestação, petição intermediária — em favor da parte representada, com provas do caso e jurisprudência conferida no LexDB. Use quando pedirem para redigir, minutar ou escrever uma peça ou petição.
+---
+
+# Produzir a peça
+
+O trabalho: a minuta do ato pedido, atuando pela parte, não uma análise neutra. A advogada revisa, assina e responde
+por ela; a minuta tem de merecer essa assinatura.
+
+## 1. O encargo
+
+Identifique a parte representada, o adversário, o objetivo e o ato. Produza esse ato: inicial, resposta, recurso,
+incidente ou impulso executivo têm estruturas diferentes; não imponha a de inicial a outro instrumento.
+
+Se faltar algo que muda a peça (quem representamos, qual decisão se ataca, o prazo), pergunte antes, de uma vez, só o
+essencial. O que pode ser preenchido depois não impede a minuta: use marcadores claros como `[CPF DO AUTOR]` ou
+`[VALOR ATUALIZADO]`. Não invente número; se um valor exige cálculo sem dados, diga a base que falta.
+
+## 2. O caso
+
+Se ainda não há entendimento do caso nesta conversa, faça-o com `entender-caso`, ao menos nas questões que a peça
+enfrenta. Leia as provas e os atos decisivos, inclusive os que as peças referem. Para o ato que se responde, leia o
+texto inteiro: a peça responde ao que foi dito, não ao resumo dele.
+
+## 3. A estratégia
+
+- Separe o que favorece a parte, o que a prejudica e o que cada elemento permite sustentar.
+- Escolha a tese mais favorável que os autos e o direito sustentam. A estratégia que a advogada trouxer é orientação
+  a confrontar com os autos, não texto a copiar.
+- Enfrente as objeções previsíveis com razões e provas. Fato desfavorável que muda a estratégia não se esconde:
+  trata-se dele.
+- Havendo obstáculo a uma medida, avalie pedido subsidiário ou alternativo com fundamento.
+
+Antes de redigir, mantenha um mapa das questões decisivas: proposição, prova ou passagem que a sustenta, autoridade
+conferida, consequência e pedido correspondente. É ferramenta de trabalho, não entrega.
+
+## 4. O direito
+
+Pesquise com `pesquisar-jurisprudencia`, na variante do advogado: a tese vem antes, e a pesquisa a sustenta ou
+contradiz. Procure de propósito o que a outra parte vai citar, para responder ou distinguir. Cite poucos julgados,
+fortes e diferentes entre si, e só o que foi lido no LexDB, com a `citacao` pronta.
+
+Lei, súmula ou tema citados de memória não são fonte conferida. Confirme na fonte oficial (o LexDB ainda não serve
+norma nem a situação de precedentes) ou marque para a advogada conferir.
+
+## 5. A redação
+
+Argumentos desenvolvidos e pedidos específicos, coerentes entre si e com o ato. Individualize objeto, destinatário,
+alcance e condições de cada providência; inclua os desdobramentos necessários ao resultado, sem pedir genericamente
+tudo o que seria concebível. Cite os documentos como advogado cita ("conforme comprovante anexo", "fls. 112"), nunca
+pelo id de ferramenta. A linguagem é a forense, clara, sem enchimento.
+
+## 6. Três conferências antes de entregar
+
+- **Provas**: cada apoio decisivo do mapa aparece no argumento que depende dele, com o conteúdo e o efeito. Mencionar
+  o documento em outro tópico não basta. Não atribua à prova mais do que ela diz.
+- **Citações**: todas, com `conferir-citacoes`. Relator e data de julgados parecidos se trocam. Se o host tiver
+  subagentes, outra mente confere sem o raciocínio de quem redigiu.
+- **Pedidos**: do objetivo até o efeito final, cada etapa pedida; e o caminho inverso: cada pedido tem fundamento e cabe
+  no ato e no estado dos autos.
+
+Corrija o que encontrar. Essas conferências são do trabalho, não da revisora.
+
+## Entrega
+
+A minuta integral, num arquivo `.md` na pasta do caso (ou `.docx`, se a advogada pedir e o host souber gerar), e na
+conversa um resumo curto: a tese escolhida e por quê, os riscos que a peça enfrenta, e as **notas para a advogada —
+não protocolar**: marcadores a preencher, o que conferir na fonte oficial, decisões que são dela. Não declare a peça
+pronta para protocolo.
