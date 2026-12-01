@@ -20,7 +20,8 @@ essencial. O que pode ser preenchido depois não impede a minuta: use marcadores
 ## 2. O caso
 
 Se ainda não há entendimento do caso nesta conversa, faça-o com `entender-caso`, ao menos nas questões que a peça
-enfrenta. Leia as provas e os atos decisivos, inclusive os que as peças referem. Para o ato que se responde, leia o
+enfrenta. Autos grandes (centenas de páginas) se leem melhor por um subagente, se o host tiver: ele lê tudo com
+`entender-caso` e devolve o entendimento com referências, enquanto você lê inteira a decisão atacada. Leia as provas e os atos decisivos, inclusive os que as peças referem. Para o ato que se responde, leia o
 texto inteiro: a peça responde ao que foi dito, não ao resumo dele.
 
 ## 3. A estratégia
@@ -31,6 +32,10 @@ texto inteiro: a peça responde ao que foi dito, não ao resumo dele.
 - Enfrente as objeções previsíveis com razões e provas. Fato desfavorável que muda a estratégia não se esconde:
   trata-se dele.
 - Havendo obstáculo a uma medida, avalie pedido subsidiário ou alternativo com fundamento.
+- Em recurso, liste os pedidos da peça anterior que a decisão rejeitou e renove cada um, ou diga à advogada por que
+  ficou de fora. Pedido esquecido é perdido.
+- Confira a forma que o tribunal exige para cada pedido, não só o mérito. Um exemplo: o efeito suspensivo da apelação
+  pode exigir petição autônoma, e o pedido feito nas razões não é conhecido. Pesquise a forma como pesquisa o mérito.
 
 Antes de redigir, mantenha um mapa das questões decisivas: proposição, prova ou passagem que a sustenta, autoridade
 conferida, consequência e pedido correspondente. É ferramenta de trabalho, não entrega.
