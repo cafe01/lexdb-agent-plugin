@@ -9,42 +9,51 @@ O trabalho: dizer, para cada julgado citado, se ele está no acervo, se os dados
 texto. É o uso na peça da outra parte (o que ela cita existe e diz isso?), na sentença, no modelo antigo do escritório e
 na revisão final da própria peça, em que relator e data de julgados parecidos se trocam.
 
-Ferramentas: `catalogo`, `buscar` e `ler` (o prefixo varia por host).
-<!-- fatia 4: a ferramenta `conferir` localiza pelo número e responde campo a campo, em lote; este roteiro passa a usá-la. -->
+Ferramentas: `conferir`, `ler`, `buscar` e `catalogo` (o prefixo varia por host).
 
 ## 1. Extraia as citações
 
 Leia o texto inteiro e liste cada referência a julgado, súmula ou tema, uma por linha, com o que a peça afirma dela:
 
-- tribunal, classe e número (`REsp 1.234.567/SP`, `AC 1001234-56.2021.8.26.0100`), órgão, relator, data;
+- tribunal e número (`REsp 1.234.567/SP`, `AgInt no AREsp 2.004.684/SP`, `AC 1001234-56.2021.8.26.0100`), órgão,
+  relator, data de julgamento ou de publicação (diga qual, se a peça disser);
 - o trecho entre aspas, se houver;
 - a proposição que a peça apoia nela, em uma linha.
 
 Não corrija nada nesta fase. Citação repetida conta uma vez. Se forem muitas, diga quantas são e comece pelas que
 sustentam o pedido principal.
 
-## 2. Localize cada uma
+## 2. Passe-as por `conferir`
 
-1. `catalogo` com os tribunais citados: se o tribunal ou o período não estão no acervo, a citação fica **fora da
-   cobertura**, e isso não diz nada sobre ela.
-2. `buscar` no tribunal citado, com termos da ementa que a peça transcreve ou parafraseia (a busca casa em ementa e
-   dispositivo, não no número do processo) e `periodo` em volta da data citada. Se houver trecho entre aspas, busque-o
-   como `"frase"` curta e distintiva, não a frase inteira.
-3. Para cada candidato, `ler` pelo id e compare `metadados` com a citação: número, classe, órgão, relator, data.
-   O mesmo número pode ter vários julgados (apelação, embargos, agravo interno): `mesmo_processo` avisa.
+Em lotes de até 20, cada citação com os campos que a peça dá: `tribunal`, `processo`, `orgao`, `relator`,
+`data_julgamento` ou `data_publicacao`, `trecho`. O incidente ("AgInt no", "EDcl no") não entra no `processo`: o
+número localiza o processo, e a data citada escolhe o julgado dentro dele. Data que a peça não diz se é de julgamento
+ou de publicação: mande como a mais provável pelo estilo da citação ("j." é julgamento, "DJe" é publicação).
 
-Achou quando o número confere. Termo parecido em outro processo não é o julgado citado.
+A resposta, por citação:
+- **`achou`** com o `julgado`: cada campo citado volta `confere`, `diverge` (com o valor do acervo) ou
+  `nao_verificavel` (o tribunal não serve aquele campo); o trecho volta está no texto, com diferenças (com a passagem
+  real) ou não está no texto que temos, e `so_ementa` quando o acervo só tem a ementa.
+- **`achou` sem `julgado`**: o processo está no acervo, mas nenhum julgado dele tem o que a peça cita; o campo vem
+  `diverge` com os valores dos julgados que existem, e `outros` os lista. Pode ser erro da citação ou um julgado do
+  processo que o acervo não tem: leia os `outros` antes de concluir.
+- **`ambiguo`**: mais de um julgado do processo serve; `outros` os lista. Leia e escolha pelo que a peça afirma.
+- **`nao_encontrado`**: com a cobertura daquele tribunal. Se a resposta pedir o tribunal, repita com ele.
+- Só o número, sem outro campo, lista os julgados do processo.
+
+Citação sem número, só com trecho: `conferir` procura a frase na ementa e no dispositivo do tribunal informado (até
+três por chamada). Fora disso, `buscar` no tribunal citado com termos distintivos da ementa transcrita e
+`julgamento {de, ate}` em volta da data. Termo parecido em outro processo não é o julgado citado.
 
 ## 3. Confira o conteúdo
 
-Com o julgado achado:
+`conferir` confere o dado e a letra; o sentido é seu. Com o julgado achado, `ler` pelo id:
 
-- **Trecho entre aspas**: `ler` com `consulta` do trecho. Está no texto, está com diferenças (mostre a passagem real) ou
-  não está no texto que temos. Ignore diferença de acento, caixa, quebra de linha e pontuação; com reticências, confira
-  os pedaços.
 - **A proposição**: leia ementa e dispositivo e, se preciso, a passagem do voto. O julgado decide o que a peça diz
-  que ele decide? Confira se a passagem é fundamento adotado, não alegação de parte, transcrição de outro julgado ou
-  voto vencido. Verifique se o resultado foi o mesmo (provido, desprovido, parcialmente).
+  que ele decide? A passagem é fundamento adotado, não alegação de parte, transcrição de outro julgado ou voto
+  vencido? O resultado foi o mesmo (provido, desprovido, parcialmente)?
+- **O peso**: o tribunal conheceu e decidiu o mérito, ou não conheceu (reexame de prova, falta de
+  prequestionamento)? Agravo que não conhece não sustenta a tese, e citá-lo como se sustentasse é divergência.
 - **Súmula ou tema**: o acervo ainda não diz a situação de hoje (vigente, cancelado, afetado com suspensão). Leia o
   acórdão que fixou a tese, se estiver no acervo, e diga que a situação precisa ser confirmada na página oficial do
   tribunal.
@@ -56,7 +65,7 @@ Uma linha por citação, nesta ordem de gravidade:
 
 | Situação | Quando |
 |---|---|
-| **Diverge** | Achou, e um campo, o trecho ou a proposição não bate. Diga o que a peça diz e o que o julgado diz. |
+| **Diverge** | Achou, e um campo, o trecho, a proposição ou o peso não bate. Diga o que a peça diz e o que o julgado diz. |
 | **Não encontrado no acervo** | Dentro da cobertura, e as buscas não acharam. Diga o que foi tentado. |
 | **Fora da cobertura** | Tribunal ou período que o acervo não serve. |
 | **Confere** | Número, campos, trecho e proposição batem. |
@@ -76,5 +85,5 @@ deixe outra mente conferir a peça sem o raciocínio de quem a escreveu: ela rec
 ## Na entrega
 
 - Comece pelo resumo: quantas conferem, quantas divergem, quantas não foram achadas ou estão fora da cobertura.
-- Cada busca conta na cota; `ler` e `catalogo` são livres. Pare de procurar uma citação depois de duas ou três buscas
-  bem formuladas e registre "não encontrado".
+- Cada chamada de `conferir` e cada busca contam na cota (o lote em que nada foi achado não conta); `ler` e `catalogo`
+  são livres. Pare de procurar uma citação depois de duas ou três buscas bem formuladas e registre "não encontrado".

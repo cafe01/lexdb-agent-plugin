@@ -44,7 +44,8 @@ conferida, consequência e pedido correspondente. É ferramenta de trabalho, nã
 
 Pesquise com `pesquisar-jurisprudencia`, na variante do advogado: a tese vem antes, e a pesquisa a sustenta ou
 contradiz. Procure de propósito o que a outra parte vai citar, para responder ou distinguir. Cite poucos julgados,
-fortes e diferentes entre si, e só o que foi lido no LexDB, com a `citacao` pronta.
+fortes e diferentes entre si, e só o que foi lido no LexDB, com a `citacao` pronta (julgamento e publicação quando
+houver). Cite o que decidiu a questão: o agravo que não conheceu do recurso não a sustenta.
 
 Lei, súmula ou tema citados de memória não são fonte conferida. Confirme na fonte oficial (o LexDB ainda não serve
 norma nem a situação de precedentes) ou marque para a advogada conferir.
@@ -60,7 +61,7 @@ pelo id de ferramenta. A linguagem é a forense, clara, sem enchimento.
 
 - **Provas**: cada apoio decisivo do mapa aparece no argumento que depende dele, com o conteúdo e o efeito. Mencionar
   o documento em outro tópico não basta. Não atribua à prova mais do que ela diz.
-- **Citações**: todas, com `conferir-citacoes`. Relator e data de julgados parecidos se trocam. Se o host tiver
+- **Citações**: todas, com `conferir-citacoes` (um lote de `conferir` cobre até 20). Relator e data de julgados parecidos se trocam. Se o host tiver
   subagentes, outra mente confere sem o raciocínio de quem redigiu.
 - **Pedidos**: do objetivo até o efeito final, cada etapa pedida; e o caminho inverso: cada pedido tem fundamento e cabe
   no ato e no estado dos autos.

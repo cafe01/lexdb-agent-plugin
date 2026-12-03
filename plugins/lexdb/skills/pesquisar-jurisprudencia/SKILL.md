@@ -5,14 +5,15 @@ description: Pesquise jurisprudência brasileira pelo LexDB para uma questão ju
 
 # Pesquisar jurisprudência com o LexDB
 
-Ferramentas: `catalogo`, `buscar` e `ler` (o prefixo varia por host). Não invente ferramenta, filtro ou campo.
+Ferramentas: `catalogo`, `buscar`, `ler` e `conferir` (o prefixo varia por host). Não invente ferramenta, filtro ou campo.
 
 ## O método
 
 1. **Delimite e escolha os tribunais.** Escreva para você a questão, a parte, o tribunal do caso e a data de corte.
-   Chame `catalogo` uma vez por pesquisa: sem filtro dá uma linha por tribunal com o `ramo` (`data`: `j` julgamento,
-   `p` publicação, `j87` misto); com `tribunais`, o recorte servido e os campos que a fonte dá. Tribunal fora do
-   acervo não se prova por busca vazia.
+   Chame `catalogo` uma vez por pesquisa: sem filtro dá uma linha por tribunal com o `ramo`; com `tribunais`, o
+   recorte servido, quantos julgados têm data de julgamento e de publicação, e os campos servidos (órgão, relator,
+   processo). Campo que um tribunal não serve não se filtra nem se confere ali. Tribunal fora do acervo não se prova
+   por busca vazia.
    `buscar` exige `filtros.tribunais`, e não há busca no acervo inteiro. Escolha antes de buscar:
    - o tribunal do caso;
    - os superiores do ramo: STJ na justiça estadual e na federal, TST no trabalho, TSE no eleitoral, STM no militar;
@@ -25,19 +26,20 @@ Ferramentas: `catalogo`, `buscar` e `ler` (o prefixo varia por host). Não inven
    acórdão que fixa a tese. O acervo não diz a situação de hoje do precedente (cancelado, revisto, afetado com
    suspensão): diga isso ao usuário e indique a página oficial do tribunal para confirmar.
    <!-- fatia 3: este passo passa a usar a ferramenta de precedentes (tese, situação, afetação, suspensão). -->
-3. **Veja a distribuição antes de ler.** `buscar` com `limite: 0` devolve só `facetas` (total, tribunal, ano, tipo);
-   `facetas: true` traz a distribuição junto com os itens. Elas contam documentos com todos os termos. Vá ao
-   tribunal do caso e, nos itens, ao órgão que vai julgar (`orgao`, onde a fonte dá).
-   <!-- fatia 4: filtros e facetas de órgão, classe e relator. -->
+3. **Veja a distribuição antes de ler.** `buscar` com `limite: 0` devolve só `facetas` (tribunal, tipo, ano de
+   julgamento e de publicação, órgão, relator); `facetas: true` traz a distribuição junto com os itens. Elas contam
+   documentos com todos os termos. Vá ao tribunal do caso e ao órgão que vai julgar: `filtros.orgaos` e
+   `filtros.relatores` recortam pela pessoa ou pelo órgão, qualquer que seja a grafia. Para saber como a câmara ou o
+   relator do caso decide, filtre por eles.
 4. **Escreva como o tribunal escreve** (abaixo).
 5. **Leia focado** e confirme que a passagem é fundamento adotado (abaixo).
 6. **Procure o contrário, de propósito.** Uma busca com os termos da tese oposta (`-` para tirar o que polui), no
    mesmo tribunal e no superior. Divergência entre órgãos é informação, não ruído.
-7. **Confira cada citação antes de entregar**: `ler` pelo id e `ler` com `consulta` do trecho citado. Confira
-   tribunal, órgão, classe, número, relator e data contra `metadados`; use a `citacao` pronta. Citação que não nasceu
-   no LexDB (peça alheia, modelo antigo, memória do modelo) se confere com `conferir-citacoes`. Se não achar, diga
-   "não encontrado no acervo" e a cobertura daquele tribunal, nunca "inexistente".
-   <!-- fatia 4: este passo passa a usar a ferramenta de conferência por número e trecho. -->
+7. **Confira cada citação antes de entregar.** Use a `citacao` que `ler` monta: ela traz número, órgão, relator e
+   as datas de julgamento e de publicação que o tribunal serve. Passe todas as citações da entrega por `conferir`,
+   num lote, com o trecho entre aspas que você vai transcrever. Citação que não nasceu no LexDB (peça alheia,
+   modelo antigo, memória do modelo) se confere com `conferir-citacoes`. Se não achar, diga "não encontrado no
+   acervo" e a cobertura daquele tribunal, nunca "inexistente".
 8. **Cite poucos, fortes e diferentes entre si**: de dois a quatro por ponto central, de órgãos, graus ou posições
    diferentes. Itens com `iguais` alto são ementa de modelo: uma posição só, com a contagem.
 9. **Saiba o que vincula quem** (abaixo).
@@ -57,10 +59,13 @@ Ferramentas: `catalogo`, `buscar` e `ler` (o prefixo varia por host). Não inven
   Bom: `"plano de saúde" (negativa OR recusa) "home care"`. Ruim: uma frase de petição com doze palavras.
 - Termos soltos são todos exigidos. `"frase"` exige a sequência; `OR`, `AND`, `-exclusão` e parênteses valem.
 - Se o E achar pouco, a página se completa com itens que casam parte dos termos e vem `relaxada`: são pistas, não
-  resultado. `ordem: "data"` nunca relaxa.
+  resultado. A ordem por data (`ordem: "julgamento"` ou `"publicacao"`) nunca relaxa, e quem não tem aquela data
+  vem ao fim.
 - Singular e plural irregulares não se juntam: `("dano moral" OR "danos morais")`,
   `(decisão OR decisões)`.
-- Muitos resultados pedem frase, menos tribunais ou filtro (`graus`, `tipos`, `periodo {de, ate}`). Poucos pedem
+- Muitos resultados pedem frase, menos tribunais ou filtro (`graus`, `tipos`, `orgaos`, `relatores`,
+  `julgamento {de, ate}`, `publicacao {de, ate}`). Quem filtra por uma data só recebe julgados com aquela data
+  conhecida; o `catalogo` diz quantos a têm em cada tribunal. Poucos pedem
   menos termos, `OR` ou mais tribunais do ramo. `ramos` não é filtro de `buscar`: o ramo serve para escolher as siglas. Paginar (`proximo_cursor`, até 500) quase nunca compensa: reformule.
 - Casar só em `voto` ou `corpo` (`casou_em`) costuma ser citação incidental; prefira o que casa na ementa ou no
   dispositivo.
@@ -73,6 +78,29 @@ Ferramentas: `catalogo`, `buscar` e `ler` (o prefixo varia por host). Não inven
   fatos ou da razão de decidir; texto longo vem em `pagina`.
 - Fundamento adotado não é alegação de parte, transcrição de outro julgado nem voto vencido. O papel `voto_vencido`
   só aparece onde o texto foi segmentado; em `outro` ou `corpo`, confira pelo contexto.
+
+## Busca pelo número
+
+Com o número do processo (CNJ, ou sigla e número nos superiores: `"AREsp 2.004.684"`), `filtros.processo` dispensa a
+consulta e traz todos os julgados daquele processo: a apelação, os embargos, o agravo interno. Use-o quando a peça, o
+cliente ou um julgado lido cita outro pelo número.
+
+## O peso de cada julgado
+
+O mesmo processo gera julgados de peso muito diferente, e é o dispositivo que diz qual é qual. Leia-o antes de citar.
+
+- **Mérito ou não conhecimento.** Nos superiores, boa parte dos agravos (AREsp, AIRR, ARE) e dos agravos internos
+  não chega ao mérito: o tribunal não conhece porque a questão pediria reexame de prova ou de cláusula (Súmulas 7 e 5
+  do STJ, 279 e 454 do STF, 126 do TST), falta prequestionamento ou o fundamento ficou sem ataque. Esse acórdão não
+  diz que o tribunal concorda com a tese; quando muito, que ela não chegou a ser examinada. Não o cite como se tivesse
+  decidido a questão.
+- **Agravo interno que confirma a monocrática** vale o que a monocrática decidiu; procure o fundamento nela e no voto.
+- **Embargos de declaração** quase nunca firmam tese: tratam de omissão, contradição ou erro material. Cite-os só
+  quando o ponto foi decidido neles.
+- **Repetitivo, repercussão geral, IRDR, IAC e embargos de divergência** uniformizam: pesam mais que o julgado comum
+  de turma.
+- Na citação, escreva a classe do julgado como o cabeçalho a dá ("AgInt no AREsp 2.004.684/SP"): é o que permite à
+  outra parte e ao juiz ver o peso.
 
 ## O que vincula quem
 
@@ -91,10 +119,10 @@ Para peça ou fundamentação que vai ser entregue, separe quem escreve de quem 
 use dois; se não, faça a revisão como uma passada separada, depois da minuta.
 
 - **A primeira** segue o método e redige. Entrega a minuta e uma lista: para cada citação, id do LexDB, tribunal,
-  órgão, número, data, a passagem lida e o que ela decide em uma linha.
-- **A segunda** recebe só a minuta e a lista, não o raciocínio. Refaz o passo 7 em cada citação, confere que a
-  passagem é fundamento adotado e se o julgado enfrenta a questão, faz uma busca pelo contrário e devolve só as
-  divergências.
+  órgão, número, datas, a passagem lida e o que ela decide em uma linha.
+- **A segunda** recebe só a minuta e a lista, não o raciocínio. Passa a lista por `conferir`, lê cada passagem
+  para ver se é fundamento adotado, se o julgado decidiu o mérito e se enfrenta a questão, faz uma busca pelo
+  contrário e devolve só as divergências.
 
 ## Na entrega
 
@@ -104,7 +132,9 @@ referência junto à afirmação que sustentam; os contrapontos e as distinçõe
 prática e o que depende de informação que falta. Atue pela parte, se houver uma, sem esconder o que a contraria.
 
 - Separe o que foi lido do que só apareceu na busca; este não é autoridade conferida.
-- Para cada citado: tribunal, órgão, número, data, id do LexDB e o que decide. Não invente relator, endereço ou teor.
+- Para cada citado: tribunal, órgão, número, datas de julgamento e de publicação quando houver, id do LexDB e o que
+  decide, dizendo se decidiu o mérito. Não invente relator, endereço ou teor.
 - Diga o que o acervo não cobre. Ausência na busca não prova ausência na jurisprudência.
-- `buscar` conta na cota (a página seguinte, o vazio, a mesma consulta repetida em 60 minutos e a chamada sem
-  `tribunais`, que volta como erro, não contam); `ler` e `catalogo` são livres.
+- `buscar` e `conferir` contam na cota, uma por chamada (a página seguinte, o vazio, a mesma consulta repetida em 60
+  minutos, a chamada sem `tribunais`, que volta como erro, e o lote de `conferir` que não acha nada não contam); `ler`
+  e `catalogo` são livres.
