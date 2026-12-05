@@ -1,7 +1,7 @@
 {
   "name": "lexdb",
-  "version": "0.7.0-dev",
-  "description": "Jurisprudência brasileira e o ofício do advogado: entender o caso, pesquisar, minutar, conferir citações e explicar ao cliente, com fontes do LexDB.",
+  "version": "0.8.0-dev",
+  "description": "Jurisprudência brasileira e precedentes qualificados para o advogado e o gabinete: entender o caso, pesquisar, minutar, conferir citações, preparar a decisão e explicar ao cliente, com fontes do LexDB.",
   "author": {
     "name": "Café"
   },

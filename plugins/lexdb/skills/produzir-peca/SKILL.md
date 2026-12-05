@@ -47,8 +47,9 @@ contradiz. Procure de propósito o que a outra parte vai citar, para responder o
 fortes e diferentes entre si, e só o que foi lido no LexDB, com a `citacao` pronta (julgamento e publicação quando
 houver). Cite o que decidiu a questão: o agravo que não conheceu do recurso não a sustenta.
 
-Lei, súmula ou tema citados de memória não são fonte conferida. Confirme na fonte oficial (o LexDB ainda não serve
-norma nem a situação de precedentes) ou marque para a advogada conferir.
+Lei, súmula ou tema citados de memória não são fonte conferida. Súmula e tema se conferem em `precedentes` (tese,
+situação de hoje, suspensão); a lei, na fonte oficial (o LexDB ainda não serve norma), ou marque para a advogada
+conferir.
 
 ## 5. A redação
 

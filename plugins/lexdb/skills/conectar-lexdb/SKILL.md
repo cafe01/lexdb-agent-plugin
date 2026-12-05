@@ -32,9 +32,9 @@ criando conta, trocando chave ou assinando plano.
 
 ## Conferir a superfície
 
-As ferramentas são `catalogo`, `buscar` e `ler`. Se o host anunciar outras (`pesquisa`, `historico`) ou outra
-assinatura, o plugin ou o servidor está desatualizado: oriente atualizar e recarregar o host; não adapte chamadas a
-um contrato antigo.
+As ferramentas são `catalogo`, `precedentes`, `buscar`, `ler` e `conferir`. Se o host anunciar outras (`pesquisa`,
+`historico`) ou outra assinatura, o plugin ou o servidor está desatualizado: oriente atualizar e recarregar o host;
+não adapte chamadas a um contrato antigo.
 
 ## Depois do catálogo
 
@@ -44,6 +44,6 @@ diga que veio vazio. Não invente resultado.
 
 ## Cota
 
-`buscar` conta uma consulta; não contam a página seguinte por cursor, o resultado vazio, a mesma consulta repetida
+`buscar`, `conferir` e `precedentes` contam uma consulta por chamada; não contam a página seguinte por cursor, o resultado vazio, a mesma consulta repetida
 em 60 minutos, `ler` e `catalogo`. Com a cota esgotada, o servidor recusa com `cota_esgotada` e o link de planos:
 mostre o link e deixe a decisão com o usuário. Não contorne com outra conta nem com repetição automática.

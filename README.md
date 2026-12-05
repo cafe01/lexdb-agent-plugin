@@ -1,13 +1,13 @@
 # LexDB Agent Plugin
 
 Plugin `lexdb`: a conexão ao MCP do LexDB e as skills para pesquisar jurisprudência brasileira, ler os fundamentos e
-conferir as citações. Claude e ChatGPT/Codex usam o mesmo conteúdo; os manifestos atendem a cada formato.
+conferir as citações, para o advogado e para o gabinete. Claude e ChatGPT/Codex usam o mesmo conteúdo; os manifestos atendem a cada formato.
 
-## Versão 0.6.0-dev: o núcleo e o ofício
+## Versão 0.8.0-dev: precedentes e o gabinete
 
-Esta versão acompanha o núcleo do LexDB: três ferramentas (`catalogo`, `buscar` e `ler`) sobre o banco novo, com
-teto de 16 mil caracteres por resposta. `pesquisa` e `historico` deixaram de ser ferramentas: o servidor registra as
-chamadas e o painel da conta mostra o histórico.
+Esta versão acompanha a 167 do LexDB: o cadastro de precedentes qualificados (súmulas e temas com situação oficial e
+suspensões), as remissões nos acórdãos e o gabinete como cliente. São cinco ferramentas: `catalogo`, `precedentes`,
+`buscar`, `ler` e `conferir`. O servidor registra as chamadas e o painel da conta mostra o histórico.
 
 **Ainda não há servidor público.** O MCP declarado em [`plugins/lexdb/.mcp.json`](plugins/lexdb/.mcp.json) é a
 bancada de testes na AWS, `https://lexdb-bancada.uaru-pound.ts.net/mcp`, alcançável só por quem está na tailnet
@@ -16,8 +16,8 @@ instala servidor, banco ou mineração. O endereço público entra quando houver
 
 ## O que é instalado
 
-O servidor entrega fatos; as skills ensinam o ofício. Desde a 0.6.0-dev o plugin traz, além do método de pesquisa, o
-trabalho do advogado sobre o caso e a peça.
+O servidor entrega fatos; as skills ensinam o ofício. Além do método de pesquisa, o plugin traz o trabalho do advogado
+sobre o caso e a peça e, desde a 0.8.0-dev, o do gabinete sobre a decisão.
 
 - **`conectar-lexdb`**: autorizar a conta pelo fluxo do host, conferir o catálogo e começar.
 - **`pesquisar-jurisprudencia`**: o método de pesquisa (delimitar, começar pelo vinculante, ver a distribuição, escrever
@@ -29,9 +29,12 @@ trabalho do advogado sobre o caso e a peça.
   lacunas, cada afirmação com a referência que a reencontra.
 - **`produzir-peca`**: a minuta do ato pedido, pela parte, com as provas do caso, a jurisprudência lida e conferida, e
   as três conferências (provas, citações, pedidos) antes de entregar.
+- **`preparar-decisao`**: o trabalho do gabinete sobre um processo: triagem do que vincula e da suspensão por tema
+  afetado, conferência das citações das duas partes, o quadro do art. 489, § 1º, VI e quem revisa. As peças ficam no
+  agente; ao servidor vão só citações estruturadas e termos de busca. Entrega o quadro, não a decisão.
 - **`explicar-ao-cliente`**: o caso em linguagem comum, fiel aos documentos, sem prometer resultado, com as referências
   à parte para a advogada.
-- **MCP `lexdb`**: `catalogo`, `buscar` e `ler`.
+- **MCP `lexdb`**: `catalogo`, `precedentes`, `buscar`, `ler` e `conferir`.
 
 O pacote não traz chave, token ou credencial. O acesso é por OAuth do host ou, no desenvolvimento local, por uma chave
 `lexdb_sk_` que o próprio usuário põe na configuração do host. O plugin não assina plano pelo usuário.

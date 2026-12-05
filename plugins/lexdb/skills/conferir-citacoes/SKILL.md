@@ -29,6 +29,8 @@ Em lotes de até 20, cada citação com os campos que a peça dá: `tribunal`, `
 `data_julgamento` ou `data_publicacao`, `trecho`. O incidente ("AgInt no", "EDcl no") não entra no `processo`: o
 número localiza o processo, e a data citada escolhe o julgado dentro dele. Data que a peça não diz se é de julgamento
 ou de publicação: mande como a mais provável pelo estilo da citação ("j." é julgamento, "DJe" é publicação).
+Súmula e tema vão em `precedente` (`"Súmula 603/STJ"`, `"Tema 1.000/STJ"`), com o tribunal no texto e o `trecho` quando a
+peça transcreve o enunciado ou a tese.
 
 A resposta, por citação:
 - **`achou`** com o `julgado`: cada campo citado volta `confere`, `diverge` (com o valor do acervo) ou
@@ -54,10 +56,10 @@ três por chamada). Fora disso, `buscar` no tribunal citado com termos distintiv
   vencido? O resultado foi o mesmo (provido, desprovido, parcialmente)?
 - **O peso**: o tribunal conheceu e decidiu o mérito, ou não conheceu (reexame de prova, falta de
   prequestionamento)? Agravo que não conhece não sustenta a tese, e citá-lo como se sustentasse é divergência.
-- **Súmula ou tema**: o acervo ainda não diz a situação de hoje (vigente, cancelado, afetado com suspensão). Leia o
-  acórdão que fixou a tese, se estiver no acervo, e diga que a situação precisa ser confirmada na página oficial do
-  tribunal.
-<!-- fatia 3: `precedentes` dá a situação oficial de súmulas e temas. -->
+- **Súmula ou tema**: `conferir` diz se existe no cadastro, o enunciado ou a tese, a situação de hoje, a suspensão em
+  vigor e se o trecho está no enunciado. A peça que cita como vigente o que está cancelado, revisado ou superado
+  diverge; a que cita tema afetado com suspensão leva o fato ao lado. Para a questão e o caso-líder, `precedentes`.
+  `nao_reconhecido` com `sem_tribunal`: repita com o tribunal.
 
 ## 4. Entregue um quadro
 
@@ -66,6 +68,7 @@ Uma linha por citação, nesta ordem de gravidade:
 | Situação | Quando |
 |---|---|
 | **Diverge** | Achou, e um campo, o trecho, a proposição ou o peso não bate. Diga o que a peça diz e o que o julgado diz. |
+| **Precedente cancelado ou suspenso** | Súmula ou tema que o cadastro dá por cancelado, revisado, superado ou afetado com suspensão, com a data e o sucessor. |
 | **Não encontrado no acervo** | Dentro da cobertura, e as buscas não acharam. Diga o que foi tentado. |
 | **Fora da cobertura** | Tribunal ou período que o acervo não serve. |
 | **Confere** | Número, campos, trecho e proposição batem. |

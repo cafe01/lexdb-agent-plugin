@@ -1,11 +1,12 @@
 ---
 name: pesquisar-jurisprudencia
-description: Pesquise jurisprudência brasileira pelo LexDB para uma questão jurídica ou uma fundamentação, com catálogo, busca lexical e leitura focada, e entregue uma nota de pesquisa conferida. Use quando as ferramentas MCP do LexDB estiverem disponíveis. Para o caso, a peça e as citações de um texto há skills próprias (entender-caso, produzir-peca, conferir-citacoes).
+description: Pesquise jurisprudência brasileira pelo LexDB para uma questão jurídica ou uma fundamentação, com precedentes qualificados, catálogo, busca lexical e leitura focada, e entregue uma nota de pesquisa conferida. Use quando as ferramentas MCP do LexDB estiverem disponíveis. Para o caso, a peça, as citações de um texto e o trabalho do gabinete sobre um processo há skills próprias (entender-caso, produzir-peca, conferir-citacoes, preparar-decisao).
 ---
 
 # Pesquisar jurisprudência com o LexDB
 
-Ferramentas: `catalogo`, `buscar`, `ler` e `conferir` (o prefixo varia por host). Não invente ferramenta, filtro ou campo.
+Ferramentas: `catalogo`, `precedentes`, `buscar`, `ler` e `conferir` (o prefixo varia por host). Não invente
+ferramenta, filtro ou campo.
 
 ## O método
 
@@ -21,16 +22,23 @@ Ferramentas: `catalogo`, `buscar`, `ler` e `conferir` (o prefixo varia por host)
 
    Para ver como decidem outros tribunais do mesmo ramo, nomeie-os também (os TJs, os TRFs ou os TRTs, pelo `ramo` do
    `catalogo`). Cada tribunal a mais custa tempo; o ramo inteiro só quando a questão pede o panorama.
-2. **Comece pelo vinculante.** Busque súmula, tema repetitivo, repercussão geral, IRDR ou IAC sobre a questão no
-   tribunal superior competente, nomeado em `tribunais` (`"Tema 1234"`, `"recurso repetitivo"`, `"repercussão geral"`, `súmula`), e leia o
-   acórdão que fixa a tese. O acervo não diz a situação de hoje do precedente (cancelado, revisto, afetado com
-   suspensão): diga isso ao usuário e indique a página oficial do tribunal para confirmar.
-   <!-- fatia 3: este passo passa a usar a ferramenta de precedentes (tese, situação, afetação, suspensão). -->
+2. **Comece pelo vinculante.** `precedentes` com `texto` nos termos da questão e `tribunais` (o superior do ramo e o
+   STF; o tribunal do caso para IRDR e IAC) traz súmulas e temas com tese, situação de hoje e suspensões; com `itens`,
+   até 20 números numa consulta (`"Tema 1.046/STF"`, `"Súmula 435/STJ"`). Número sem tribunal não se resolve: o mesmo
+   número existe em tribunais diferentes. `buscar` com consulta também traz até três `precedentes` no topo.
+   - Confira a `questao` contra a do caso; título parecido não é a mesma questão.
+   - Leia o acórdão que fixou a tese pelo `id` do caso-líder em `processos`. Sem `id`, ele não está no acervo: use a
+     `url_oficial`.
+   - Use o precedente na situação que o cadastro dá: o cancelado, revisado ou superado se cita com o `sucessor`; o
+     tema afetado com suspensão é a primeira coisa a dizer ao usuário, com o `alcance` como a fonte o escreve.
+   - `nao_encontrado` vem com as fontes e o dia da fotografia: não prova que o precedente não existe.
 3. **Veja a distribuição antes de ler.** `buscar` com `limite: 0` devolve só `facetas` (tribunal, tipo, ano de
    julgamento e de publicação, órgão, relator); `facetas: true` traz a distribuição junto com os itens. Elas contam
    documentos com todos os termos. Vá ao tribunal do caso e ao órgão que vai julgar: `filtros.orgaos` e
    `filtros.relatores` recortam pela pessoa ou pelo órgão, qualquer que seja a grafia. Para saber como a câmara ou o
-   relator do caso decide, filtre por eles.
+   relator do caso decide, filtre por eles. `filtros.aplica` (`"Tema 1.046/STF"`, `"art. 489 do CPC"`) traz os julgados
+   que citam o precedente ou o artigo, e a faceta `remissao` diz o que mais é citado ali. Citar não é aplicar: o
+   julgado pode afastar o precedente; leia antes de afirmar.
 4. **Escreva como o tribunal escreve** (abaixo).
 5. **Leia focado** e confirme que a passagem é fundamento adotado (abaixo).
 6. **Procure o contrário, de propósito.** Uma busca com os termos da tese oposta (`-` para tirar o que polui), no
@@ -49,9 +57,10 @@ Ferramentas: `catalogo`, `buscar`, `ler` e `conferir` (o prefixo varia por host)
 
 - **Advogado.** A tese vem antes. A pesquisa a sustenta ou a contradiz; o contrário encontrado no passo 6 é o que a
   outra parte vai citar, e a peça precisa responder a ele ou distingui-lo.
-- **Juiz e assessoria.** O vinculante e a suspensão são o primeiro passo, antes de qualquer acórdão: processo afetado
-  com suspensão não se julga. A distribuição do tribunal e do órgão serve à fundamentação: ao invocar precedente,
-  mostre que o caso se ajusta a ele; ao afastar, mostre a distinção ou a superação (CPC, art. 489, § 1º, V e VI).
+- **Juiz e assessoria.** O vinculante e a suspensão são o primeiro passo, antes de qualquer acórdão. A distribuição do
+  tribunal e do órgão serve à fundamentação: ao invocar precedente, mostre que o caso se ajusta a ele; ao afastar,
+  mostre a distinção ou a superação (CPC, art. 489, § 1º, V e VI). O trabalho sobre um processo (triagem, as citações
+  das duas partes, o quadro do art. 489, quem revisa) é a skill `preparar-decisao`.
 
 ## Escreva como o tribunal escreve
 
@@ -73,6 +82,9 @@ Ferramentas: `catalogo`, `buscar`, `ler` e `conferir` (o prefixo varia por host)
 ## Leia focado
 
 - `ler` sem `partes` traz ementa, dispositivo e o índice das `secoes` com o tamanho. Basta para decidir se serve.
+  Traz também `precedentes` (de que o processo é caso-líder ou representativo), `remissoes`, `citado_por` e `avisos`.
+- Item de `buscar` ou `ler` com aviso ("cita … hoje cancelado", "afetado com suspensão") pede o precedente em
+  `precedentes` antes de citar o julgado pela tese.
 - `ler` com `consulta` devolve até cinco passagens, cada uma com `papel` e `posicao`. Para ler em volta, `ler` com
   `posicao` (e `janela`, padrão 2000). `partes` (`relatorio`, `voto`, `voto_vencido`, `integra`…) só quando precisar dos
   fatos ou da razão de decidir; texto longo vem em `pagina`.
@@ -83,7 +95,8 @@ Ferramentas: `catalogo`, `buscar`, `ler` e `conferir` (o prefixo varia por host)
 
 Com o número do processo (CNJ, ou sigla e número nos superiores: `"AREsp 2.004.684"`), `filtros.processo` dispensa a
 consulta e traz todos os julgados daquele processo: a apelação, os embargos, o agravo interno. Use-o quando a peça, o
-cliente ou um julgado lido cita outro pelo número.
+cliente ou um julgado lido cita outro pelo número. `filtros.cita` (`"REsp 1.234.567/SP"`) faz o caminho inverso: os
+julgados que citam aquele.
 
 ## O peso de cada julgado
 
@@ -135,6 +148,6 @@ prática e o que depende de informação que falta. Atue pela parte, se houver u
 - Para cada citado: tribunal, órgão, número, datas de julgamento e de publicação quando houver, id do LexDB e o que
   decide, dizendo se decidiu o mérito. Não invente relator, endereço ou teor.
 - Diga o que o acervo não cobre. Ausência na busca não prova ausência na jurisprudência.
-- `buscar` e `conferir` contam na cota, uma por chamada (a página seguinte, o vazio, a mesma consulta repetida em 60
-  minutos, a chamada sem `tribunais`, que volta como erro, e o lote de `conferir` que não acha nada não contam); `ler`
-  e `catalogo` são livres.
+- `buscar`, `conferir` e `precedentes` contam na cota, uma por chamada (a página seguinte, o vazio, a mesma consulta
+  repetida em 60 minutos, a chamada sem `tribunais`, que volta como erro, e o lote de `conferir` ou `precedentes` que
+  não acha nada não contam); `ler` e `catalogo` são livres.
