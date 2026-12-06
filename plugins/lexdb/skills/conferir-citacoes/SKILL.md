@@ -40,7 +40,10 @@ A resposta, por citação:
   `diverge` com os valores dos julgados que existem, e `outros` os lista. Pode ser erro da citação ou um julgado do
   processo que o acervo não tem: leia os `outros` antes de concluir.
 - **`ambiguo`**: mais de um julgado do processo serve; `outros` os lista. Leia e escolha pelo que a peça afirma.
-- **`nao_encontrado`**: com a cobertura daquele tribunal. Se a resposta pedir o tribunal, repita com ele.
+- **`nao_encontrado`**: com a cobertura daquele tribunal (o período por julgamento e por publicação) e um `aviso`.
+  Se a resposta pedir o tribunal, repita com ele.
+- **`fora_da_cobertura`**: a data citada está fora do período que o acervo serve daquele tribunal. Não achar não diz
+  nada sobre a citação: classifique como "Fora da cobertura", nunca como suspeita.
 - Só o número, sem outro campo, lista os julgados do processo.
 
 Citação sem número, só com trecho: `conferir` procura a frase na ementa e no dispositivo do tribunal informado (até
