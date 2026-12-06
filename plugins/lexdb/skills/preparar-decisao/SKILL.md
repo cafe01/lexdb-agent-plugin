@@ -1,13 +1,18 @@
 ---
 name: preparar-decisao
-description: Trabalho do gabinete (juiz, desembargador, assessoria) sobre um processo, com o LexDB — triagem do que vincula e de tema afetado com suspensão, conferência das citações das duas partes, o quadro do que as partes invocaram e a minuta ainda não enfrentou (CPC, art. 489, § 1º, VI) e como decide o órgão que revisa. Use quando o pedido vier do gabinete ou falar em triagem, sobrestamento, minuta de sentença, voto ou decisão. Entrega fatos e quadros; a decisão é do juiz.
+description: Trabalho do gabinete (juiz, desembargador, assessoria) sobre um processo, com o LexDB — triagem do que vincula e de tema afetado com suspensão, conferência das citações das duas partes, o quadro do que as partes invocaram e a minuta ainda não enfrentou (CPC, art. 489, § 1º, VI), como decide o órgão que revisa e o valor do dano moral pelo método bifásico. Use quando o pedido vier do gabinete ou falar em triagem, sobrestamento, prognóstico, valor da indenização, minuta de sentença, voto ou decisão. Entrega fatos e quadros, e prognóstico ou minuta quando pedidos; a decisão é do juiz.
 ---
 
 # Preparar a decisão
 
 O trabalho: dar ao gabinete os fatos que a decisão de um processo precisa enfrentar. Sobrestar, aplicar, distinguir e
-superar é juízo de quem decide. Entregue o quadro, nunca a conclusão: nada de "o processo deve ser suspenso", "o
-precedente não se aplica" ou "é caso de distinguir".
+superar é juízo de quem decide. Por padrão, entregue o quadro, não a conclusão: nada de "o processo deve ser suspenso",
+"o precedente não se aplica" ou "é caso de distinguir" sem que o gabinete peça.
+
+Quando o gabinete pedir **prognóstico** ("procedência ou improcedência?", "qual o valor?") ou a **minuta**, entregue,
+marcado como estimativa, com o quadro ao lado: o juiz pede o que precisa para decidir. Se ele decidir diferente, siga a
+decisão dele e complete a fundamentação com a lei, o contrato, a prova e o precedente que a sustentam. Fundamento só
+em princípio é frágil diante do órgão revisor; diga isso, uma vez, se for o caso.
 
 Ferramentas: `precedentes`, `conferir`, `buscar`, `ler` e `catalogo`. O método de pesquisa é o de
 `pesquisar-jurisprudencia` e a conferência de julgado é a de `conferir-citacoes`. Aqui está só o que o gabinete faz a
@@ -28,8 +33,14 @@ perguntar: o servidor registra as chamadas da conta, e é só isso que ele vê.
 
 ## (a) Triagem do processo
 
-1. Leia a inicial e a contestação, ou o recurso e as contrarrazões. Anote as questões de direito, o tribunal, o ramo,
-   o grau e a fase (se há recurso especial ou extraordinário interposto, por exemplo).
+1. Leia a inicial e a contestação, ou o recurso e as contrarrazões, pelo método de `entender-caso`. Anote as questões
+   de direito, o tribunal, o ramo, o grau, o rito (juizado especial: quem revisa é a turma recursal) e a fase (se há
+   recurso especial ou extraordinário interposto, por exemplo). Confira o nome das partes no processo, não na fala.
+   - **Cronologia do dano antes da excludente.** Qual fato causou o dano, e a excludente alegada atua sobre ele? Força
+     maior de um trecho, de um dia ou de um evento posterior ao fato gerador não rompe o nexo daquele fato.
+   - **Contestação padronizada.** Marque o que não corresponde aos autos (outro aeroporto, partes no plural, "acórdão
+     recorrido" em primeiro grau, falta de documento que está juntado). É fato do processo, e o juiz decide o que fazer
+     com ele.
 2. Para cada questão, `precedentes` com `texto` nos termos do tribunal e `tribunais` (o do caso, o superior do ramo e
    o STF). Numa chamada à parte, os números que as peças invocam, em `itens`, até 20.
 3. Ponha a `questao` (e a delimitação em `detalhes`, quando houver) de cada candidato ao lado da questão do processo.
@@ -40,6 +51,12 @@ perguntar: o servidor registra as chamadas da conta, e é só isso que ele vê.
      é o mesmo que "em primeiro e segundo graus";
    - `desde` e `ato`; o `fim`, com `origem` e `base`; `mantida_por_ato`. Quando o fim vem da `regra_legal`, mostre a
      regra ao lado da falta de ato, sem dizer se a suspensão acabou.
+   - Quando o `alcance` vem genérico ("suspensão nacional ... CPC, art. 1.035, § 5º") e a decisão de suspensão tem
+     recorte próprio, veja como o órgão revisor o lê: `buscar` no tribunal e grau dele com `"Tema N" suspensão` e os
+     termos da questão, e `ler` com `consulta` a passagem que delimita. Entregue o texto oficial e a delimitação lida,
+     lado a lado.
+   - Compare o `alcance` com o que a parte diz dele. "Suspensão nacional dos processos" alegada sobre um tema cujo
+     alcance é "recursos especiais e agravos em recurso especial" é divergência a apontar.
 5. Entregue primeiro os temas com suspensão cujo texto pode alcançar o processo: o `alcance` transcrito, o ato, a
    `url_oficial` e a pergunta ao juiz. Depois, por questão, o que vincula (CPC, art. 927), com a situação e desde
    quando.
@@ -54,7 +71,9 @@ Um relatório por peça, nesta ordem:
 
 1. diverge: campo, trecho ou proposição, com o que a peça diz e o que o acervo ou o cadastro dá;
 2. precedente cancelado, revisado, superado ou afetado com suspensão, com a data e o sucessor;
-3. não encontrado, com a cobertura do tribunal ou o `cadastro_ate`;
+3. não encontrado, com a cobertura do tribunal ou o `cadastro_ate`. Confira no `catalogo` o período que o tribunal
+   serve por data de publicação: julgado publicado antes dele está fora da cobertura, e não deve parecer citação
+   suspeita;
 4. confere.
 
 Escreva "diverge" e "não encontrado no acervo", nunca "falso" ou "má-fé": quem qualifica a conduta da parte é o juiz.
@@ -87,6 +106,34 @@ se não, pergunte. `buscar` com `limite: 0`, os `tribunais` e `filtros.orgaos` d
 facetas dão a distribuição por ano e por `remissao`. Com `filtros.aplica` (`["Tema 1.289/STJ"]`), os acórdãos do órgão
 que citam o precedente. Leia alguns antes de afirmar como o órgão decide: citar não diz se aplicou ou afastou.
 Entregue números e duas ou três ementas lidas. Não preveja o resultado do recurso.
+
+## (e) O valor (dano moral)
+
+Quando há pedido de dano moral, o gabinete quase sempre pergunta o valor. Use o método bifásico:
+
+1. **Valor-base do grupo de casos.** No órgão revisor, `buscar` com os termos do fato (`"perda de conexão" pernoite`,
+   `"material cirúrgico" negativa`) e `filtros.orgaos` ou `graus`, desde a data que importa. Leia três a cinco ementas
+   e anote, de cada uma, o fato que pesou e o valor fixado ou mantido. Entregue a faixa, com o processo, o órgão e a data
+   de cada valor. Valor que só aparece na busca, sem leitura, não entra.
+2. **Circunstâncias do caso.** Liste as que agravam e as que atenuam, cada uma com a referência nos autos (duração,
+   gravidade, assistência prestada, o que se perdeu, conduta da parte depois do fato). Tese vinculante sobre dano moral
+   (por exemplo, a que afasta o dano presumido) entra aqui: diga quais circunstâncias concretas a atendem.
+3. **O valor**, dentro da faixa, com uma frase sobre o porquê. Abaixo do pedido não gera sucumbência recíproca
+   (Súmula 326/STJ); diga-o se a minuta for fixar menos.
+
+## (f) A minuta, quando pedida
+
+- **O mérito por item.** Pedido com várias partes (vários materiais, várias verbas) vai em quadro: item, devido ou não,
+  fundamento. Prosa por item confunde quem lê.
+- **Prova pelo ID e por quem a juntou.** "Voucher juntado com a contestação (ID …)", não "o autor juntou". Errar a
+  autoria da prova é erro de fato na sentença.
+- **Precedente fora do acervo.** Distinga pela transcrição que a própria parte fez ("segundo a transcrição da
+  contestação"), dizendo que o julgado não foi lido.
+- **Dispositivo no formato do gabinete.** Base dos honorários, consectários e marcos (correção e juros, Lei nº
+  14.905/2024) seguem o que o juiz usa. Não importe tese recente de câmara sobre honorários ou juros sem perguntar.
+  No juizado, sem custas nem honorários em primeiro grau (Lei nº 9.099/1995, art. 55); relatório dispensado (art. 38).
+- **Antes de entregar**, passe o quadro (c) contra a minuta pronta: precedente invocado pela parte e não enfrentado é
+  causa de nulidade.
 
 ## Na entrega
 

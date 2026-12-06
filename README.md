@@ -3,6 +3,16 @@
 Plugin `lexdb`: a conexão ao MCP do LexDB e as skills para pesquisar jurisprudência brasileira, ler os fundamentos e
 conferir as citações, para o advogado e para o gabinete. Claude e ChatGPT/Codex usam o mesmo conteúdo; os manifestos atendem a cada formato.
 
+## Versão 0.9.0-dev: o gabinete pelo uso real
+
+As skills aprendidas com a primeira juíza usuária (dois julgamentos simulados em 05/12/2026, cível comum e juizado):
+o `preparar-decisao` dá prognóstico e minuta quando o gabinete pede, calcula o valor do dano moral pelo método bifásico
+sobre a faixa do órgão revisor, entrega o mérito por item, separa a causa do dano da excludente alegada, lê a delimitação
+de suspensão no órgão revisor e escreve o dispositivo no formato do gabinete. O `entender-caso` indexa o PDF do PJe e lê
+como imagem as páginas escaneadas decisivas. O `pesquisar-jurisprudencia` ganha a regra de sigilo do processo e a
+cobertura por data de publicação, para que citação antiga e verdadeira não pareça falsa. Ferramentas e servidor sem
+mudança de contrato.
+
 ## Versão 0.8.0-dev: precedentes e o gabinete
 
 Esta versão acompanha a 167 do LexDB: o cadastro de precedentes qualificados (súmulas e temas com situação oficial e

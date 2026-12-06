@@ -53,6 +53,19 @@ ferramenta, filtro ou campo.
 9. **Saiba o que vincula quem** (abaixo).
 10. **Pare quando a questão estiver sustentada.** Mais buscas por citações equivalentes custam cota e contexto.
 
+## Sigilo quando a pesquisa serve a um processo
+
+O servidor registra as chamadas da conta. Quando a pesquisa é para um caso concreto, vão a ele só termos jurídicos,
+escritos como o tribunal escreve, números de precedente e citações estruturadas. Nunca: nome, documento ou
+qualificação das partes (pessoa ou empresa), o número do processo do cliente, valores e fatos do caso. Bom:
+`"plano de saúde" negativa "material cirúrgico" "junta médica"`. Ruim: a mesma busca com o nome da operadora ré.
+
+## Cobertura antes de concluir ausência
+
+O `catalogo` diz, por tribunal, o período servido por data de julgamento e por data de publicação, que podem ser bem
+diferentes. Julgado publicado antes do início servido não está no acervo: é fora da cobertura, não "não encontrado".
+Diga isso ao usuário, para que uma citação verdadeira e antiga não pareça falsa.
+
 ## As duas variantes
 
 - **Advogado.** A tese vem antes. A pesquisa a sustenta ou a contradiz; o contrário encontrado no passo 6 é o que a

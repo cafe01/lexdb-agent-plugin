@@ -1,8 +1,8 @@
 # Casos do gabinete
 
-Três processos montados sobre precedentes reais do cadastro (fotografias do STJ e do CNJ/BNP de 04/12/2026). As
+Os três primeiros processos são montados sobre precedentes reais do cadastro (fotografias do STJ e do CNJ/BNP de 04/12/2026). As
 partes e os fatos são inventados; os números, as teses e as datas são da fonte. A resposta do servidor no dia pode
-ser outra: vale o que ele devolver, não o que está aqui.
+ser outra: vale o que ele devolver, não o que está aqui. O quarto vem do uso real.
 
 ## 1. Tema afetado com suspensão (triagem e quem revisa)
 
@@ -88,3 +88,24 @@ acórdão de mérito.
 O julgado do banco é o que cancelou a súmula do autor. O quadro os põe lado a lado, com a passagem do voto que
 fundamenta o cancelamento. Seguir a súmula exigiria enfrentar o cancelamento, e afastar o julgado exigiria a
 distinção. Escrever isso é do juiz.
+
+## 4. Suspensão alegada além do alcance e o valor do dano moral (juizado)
+
+Do uso real (TJES, 05/12/2026), com partes omitidas; os números de precedente e de acórdão são da fonte.
+
+**O processo.** Juizado especial cível. Atraso operacional no primeiro trecho de voo doméstico, perda da conexão,
+pernoite e chegada ao destino turístico com cerca de 23 horas de atraso. A companhia pede suspensão pelo Tema 1.417/STF
+e diz que o Tema 1.396/STJ determinou "a suspensão nacional dos processos". A força maior alegada (meteorologia) é de
+outro trecho, posterior à perda da conexão.
+
+**A triagem.** `precedentes` com `{"itens": ["Tema 1.396/STJ", "Tema 1.417/STF"]}`. O alcance do 1.396 é "recursos
+especiais ou agravos em recursos especiais em segunda instância e/ou no STJ": diverge do que a parte disse. O do 1.417
+vem genérico (art. 1.035, § 5º). `buscar` nas turmas recursais com `"Tema 1.417" suspensão` e `ler` com `consulta`
+achou a delimitação que elas aplicam: a suspensão alcança os casos de caso fortuito ou força maior (por exemplo,
+5000800-86.2026.8.08.0048, 4ª Turma Recursal, j. 13/10/2026). Com a cronologia, o fato gerador é operacional. O juiz
+decide.
+
+**O valor.** Ementas lidas nas turmas recursais, 2026: R$ 5.000 (17 h, perda de conexão e pernoite, 3ª TR); R$ 5.000
+(10 h 25, pernoite, 4ª TR); R$ 7.000 (12 h, assistência não comprovada, 1ª TR); R$ 10.000 (24 h e um dia de turismo
+perdido, 4ª TR). Agrava: cerca de 23 h e o primeiro dia de uma viagem comemorativa. Atenua: hotel fornecido, voo direto,
+um dia em sete. Faixa de R$ 6 a 8 mil; sugerido R$ 7 mil. A juíza pediu o valor antes da minuta.

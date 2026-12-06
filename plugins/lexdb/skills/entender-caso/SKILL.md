@@ -17,8 +17,14 @@ Súmula 297/STJ"), sem afirmar se está vigente.
 - Qual é a pergunta da advogada, quem ela representa e para que servirá o entendimento. Se não disser e importar,
   pergunte uma vez; senão, siga e diga a premissa.
 - Liste os arquivos: nome, tipo, tamanho, páginas. Não deduza conteúdo de nome de arquivo.
-- PDF grande se lê por páginas. Se um arquivo é imagem sem texto, ou a extração vem quebrada, registre o limite e o
-  que ele impede.
+- PDF grande se lê por páginas. No PDF do processo eletrônico (PJe), a primeira página é o índice dos documentos, em
+  ordem cronológica inversa, e anexos (fotos, comprovantes) podem ser a maior parte das páginas: extraia o texto e
+  indexe por página (primeira linha, tamanho, ID do documento) para achar inicial, contestação, réplica e decisões
+  antes de ler.
+- Página sem texto não é página vazia. Laudo, relatório médico, decisão ou prova escaneada costuma vir como imagem:
+  quando o índice ou uma peça indicar que ali há algo decisivo, leia a página como imagem (renderize e abra) em vez de
+  só registrar o limite. Foi assim que um laudo decisivo, só em foto, mudou o julgamento de um caso.
+- Se mesmo assim não der para ler, registre o limite e o que ele impede.
 
 ## 2. Localizar, depois ler
 
