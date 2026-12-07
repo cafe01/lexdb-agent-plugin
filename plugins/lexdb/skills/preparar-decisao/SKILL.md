@@ -127,6 +127,10 @@ Quando há pedido de dano moral, o gabinete quase sempre pergunta o valor. Use o
   fundamento. Prosa por item confunde quem lê.
 - **Prova pelo ID e por quem a juntou.** "Voucher juntado com a contestação (ID …)", não "o autor juntou". Errar a
   autoria da prova é erro de fato na sentença.
+- **Julgado citado na minuta vai com a ementa inteira**, nunca só a referência, o último item ou um resumo: bloco
+  recuado, sem aspas, `EMENTA:` com o cabeçalho em caixa alta, todos os itens numerados em letra normal, e depois a
+  referência entre parênteses (tribunal, classe, número, relator, órgão, julgamento e publicação). Forma completa e
+  exemplo na seção 5 da skill `produzir-peca`; vale igual para sentença, voto e decisão.
 - **Precedente fora do acervo.** Distinga pela transcrição que a própria parte fez ("segundo a transcrição da
   contestação"), dizendo que o julgado não foi lido.
 - **Dispositivo no formato do gabinete.** Base dos honorários, consectários e marcos (correção e juros, Lei nº
