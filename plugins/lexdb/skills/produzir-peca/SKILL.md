@@ -61,22 +61,23 @@ pelo id de ferramenta. A linguagem é a forense, clara, sem enchimento.
 **Julgado se cita com a ementa inteira, sempre.** Nunca só a referência, só o último item, um resumo ou um trecho
 solto. É a forma da quase totalidade das peças e sentenças:
 
-> EMENTA: DIREITO CIVIL E PROCESSUAL CIVIL. APELAÇÃO CÍVEL. PLANO DE SAÚDE. NEGATIVA DE COBERTURA. DANO MORAL.
-> 1. Primeiro item da ementa, como o tribunal publicou.
-> 2. Segundo item.
-> 3. Até o último item, sem cortar nenhum.
-> (TJES, APELAÇÃO CÍVEL, 0000000-00.0000.8.08.0000, Des. NOME DO RELATOR, 2ª Câmara Cível, julgado em 10/06/2025)
+1. **A frase de entrada**, no corpo do texto, diz o que o julgado decidiu e quem decidiu: "No mesmo sentido, a
+   Primeira Câmara Cível do Tribunal de Justiça do Estado do Espírito Santo, no Agravo de Instrumento nº
+   5003152-06.2022.8.08.0000, de relatoria do Desembargador Julio Cesar Costa de Oliveira:".
+2. **O bloco**, recuado à esquerda (4 cm), justificado, espaçamento simples, sem aspas, num parágrafo só:
+   `EMENTA:` e o cabeçalho (ramo, classe, assuntos, resultado) em **caixa alta**; em seguida, corridos, **todos** os
+   itens como o tribunal publicou ("I. Caso em exame 1. …", "2. …", "III. Razões de decidir …", "IV. Dispositivo e
+   tese …", tese de julgamento, dispositivos e jurisprudência citados), sem cortar nenhum; e no fim, no mesmo
+   parágrafo, a referência entre parênteses.
+3. **O destaque:** as passagens que sustentam o argumento da peça vão em **negrito sublinhado** dentro da ementa; o
+   resto fica em texto normal.
+4. **A referência**, no padrão de cada tribunal. TJES: `(TJES, 1ª Câmara Cível, AGRAVO DE INSTRUMENTO,
+   50031520620228080000, Des. JULIO CESAR COSTA DE OLIVEIRA, JULGADO em 22/06/2022)`. STJ: `(REsp n. 2.186.400/SP,
+   relatora Ministra Nancy Andrighi, Terceira Turma, julgado em 17/6/2025, DJEN de 27/6/2025.)`.
 
-- A ementa entra **completa**, como o `ler` a devolve: o cabeçalho (ramo, classe, assuntos) em **caixa alta**; os
-  itens numerados (1., 2., 3. ou I, II, III) em letra normal, todos, inclusive dispositivo e tese de julgamento.
-- **Depois** da ementa, entre parênteses, a referência: tribunal, classe, número, relator, órgão, data do
-  julgamento e, quando houver, da publicação. STJ no formato dele: `(AgInt no AREsp n. 1.606.763/SP, relator Ministro
-  Moura Ribeiro, Terceira Turma, julgado em 12/6/2023, DJe de 14/6/2023.)`.
-- **Bloco recuado** à esquerda, em espaçamento simples e fonte menor, sem aspas e sem negrito; no `.md`, como citação
-  (`>`); no `.docx`, recuo de 4 cm.
-- Se o acervo não tiver a ementa inteira, busque-a na fonte oficial; não achando, marque `[EMENTA INTEGRAL A
-  CONFERIR]` nas notas. Nunca complete a ementa de memória nem a resuma.
-- O argumento vem antes do bloco e diz por que o julgado serve ao caso; a ementa não substitui o argumento.
+No `.md`, o bloco vai como citação (`>`), com `**<u>…</u>**` no destaque; no `.docx`, recuo de 4 cm. Se o acervo
+não tiver a ementa inteira, busque-a na fonte oficial; não achando, marque `[EMENTA INTEGRAL A CONFERIR]` nas notas.
+Nunca complete a ementa de memória nem a resuma. Depois do bloco, uma frase liga o julgado ao caso.
 
 ## 6. Três conferências antes de entregar
 
