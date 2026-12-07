@@ -76,7 +76,7 @@ Uma linha por citação, nesta ordem de gravidade:
 | **Fora da cobertura** | Tribunal ou período que o acervo não serve. |
 | **Confere** | Número, campos, trecho e proposição batem. |
 
-Para cada uma: a citação como está na peça, o id do LexDB e a `citacao` pronta quando achou, e a correção sugerida
+Para cada uma: a citação como está na peça, o link do LexDB e a `citacao` pronta quando achou, e a correção sugerida
 quando divergir.
 
 **Nunca escreva "falso", "inexistente" ou "inventado".** O acervo é de acórdãos colegiados, a partir de certa data em
@@ -90,6 +90,8 @@ deixe outra mente conferir a peça sem o raciocínio de quem a escreveu: ela rec
 
 ## Na entrega
 
+- Na conversa, todo julgado, tema ou súmula do LexDB vai com `([LexDB](link))`, nunca com id; nunca na peça ou na
+  minuta. Regra na skill `pesquisar-jurisprudencia`, "Na conversa, a marca do LexDB com link".
 - Comece pelo resumo: quantas conferem, quantas divergem, quantas não foram achadas ou estão fora da cobertura.
 - Cada chamada de `conferir` e cada busca contam na cota (o lote em que nada foi achado não conta); `ler` e `catalogo`
   são livres. Pare de procurar uma citação depois de duas ou três buscas bem formuladas e registre "não encontrado".

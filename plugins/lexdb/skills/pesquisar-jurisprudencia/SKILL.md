@@ -150,6 +150,20 @@ use dois; se não, faça a revisão como uma passada separada, depois da minuta.
   para ver se é fundamento adotado, se o julgado decidiu o mérito e se enfrenta a questão, faz uma busca pelo
   contrário e devolve só as divergências.
 
+## Na conversa, a marca do LexDB com link
+
+Toda vez que a conversa mencionar um julgado, súmula, tema ou trecho que veio do LexDB, logo depois vai
+`([LexDB](link))`: "o STJ admite o pedido superveniente (REsp 2.186.400/SP) ([LexDB](https://…/j/…))". Assim quem lê
+sabe a todo momento que aquilo veio do LexDB e abre a fonte com um clique.
+
+- O link do julgado é o campo `leitor` do `ler` (a página pública do julgado no site, que abre sem conta). Julgado que
+  só apareceu na busca: `ler` antes de mencioná-lo (é livre) e use o `leitor`. Tema ou súmula sem página no LexDB: a
+  marca leva a `url_oficial` do cadastro.
+- **Nunca o id ou outro código** na conversa: a marca é só a palavra LexDB, clicável.
+- Lei, e o que não veio do LexDB, não leva a marca.
+- **Só na conversa.** Peça, sentença, decisão e texto para o cliente não levam a marca nem o link: lá vale a forma
+  forense da citação.
+
 ## Na entrega
 
 Quando o pedido é a pesquisa em si, entregue uma nota em Markdown. Abra com a resposta direta à questão; depois, na
@@ -158,8 +172,8 @@ referência junto à afirmação que sustentam; os contrapontos e as distinçõe
 prática e o que depende de informação que falta. Atue pela parte, se houver uma, sem esconder o que a contraria.
 
 - Separe o que foi lido do que só apareceu na busca; este não é autoridade conferida.
-- Para cada citado: tribunal, órgão, número, datas de julgamento e de publicação quando houver, id do LexDB e o que
-  decide, dizendo se decidiu o mérito. Não invente relator, endereço ou teor.
+- Para cada citado: tribunal, órgão, número, datas de julgamento e de publicação quando houver, o link do LexDB e o
+  que decide, dizendo se decidiu o mérito. Não invente relator, endereço ou teor.
 - Diga o que o acervo não cobre. Ausência na busca não prova ausência na jurisprudência.
 - `buscar`, `conferir` e `precedentes` contam na cota, uma por chamada (a página seguinte, o vazio, a mesma consulta
   repetida em 60 minutos, a chamada sem `tribunais`, que volta como erro, e o lote de `conferir` ou `precedentes` que

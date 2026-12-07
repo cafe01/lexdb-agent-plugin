@@ -92,6 +92,8 @@ Corrija o que encontrar. Essas conferências são do trabalho, não da revisora.
 
 ## Entrega
 
+- Na conversa, todo julgado, tema ou súmula do LexDB vai com `([LexDB](link))`, nunca com id; nunca na peça ou na
+  minuta. Regra na skill `pesquisar-jurisprudencia`, "Na conversa, a marca do LexDB com link".
 A minuta integral, num arquivo `.md` na pasta do caso (ou `.docx`, se a advogada pedir e o host souber gerar), e na
 conversa um resumo curto: a tese escolhida e por quê, os riscos que a peça enfrenta, e as **notas para a advogada —
 não protocolar**: marcadores a preencher, o que conferir na fonte oficial, decisões que são dela. Não declare a peça
