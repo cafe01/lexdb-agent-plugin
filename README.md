@@ -3,6 +3,16 @@
 Plugin `lexdb`: a conexão ao MCP do LexDB e as skills para pesquisar jurisprudência brasileira, ler os fundamentos e
 conferir as citações, para o advogado e para o gabinete. Claude e ChatGPT/Codex usam o mesmo conteúdo; os manifestos atendem a cada formato.
 
+## Versão 0.11.0-dev: a legislação federal (172)
+
+Duas ferramentas novas, `ler_lei` e `buscar_leis`, e a forma `lei` em `conferir_citacoes`. As skills ensinam a consultar a
+lei pelo nome (até 10 referências por chamada; `ver: sumario`, `entorno` ou `historico`), a pedir a redação da data do fato,
+a tratar `incerta` como as redações possíveis e não como uma escolhida, a ler `sem_revogacao_expressa` como "nenhum ato da
+fonte a revoga" (revogação tácita e inconstitucionalidade não estão marcadas; os "vide ADI" vêm em notas), a passar da
+lei aos julgados por `aplicacoes` e `filtros.aplica` e a conferir a lei citada numa peça
+(`esta`, `com_diferencas`, `esta_em_outra_redacao`, `esta_em_outro_dispositivo`, `nao_esta`). Etapa 1: só a legislação federal.
+Esta versão vai ao ar junto com o servidor; contra um servidor antigo, as ferramentas novas não existem.
+
 ## Versão 0.10.0-dev: os nomes novos e a contagem (172)
 
 As cinco ferramentas passam a se chamar `consultar_catalogo` (era `catalogo`), `buscar_julgados` (`buscar`),
@@ -51,7 +61,7 @@ sobre o caso e a peça e, desde a 0.8.0-dev, o do gabinete sobre a decisão.
   agente; ao servidor vão só citações estruturadas e termos de busca. Entrega o quadro, não a decisão.
 - **`explicar-ao-cliente`**: o caso em linguagem comum, fiel aos documentos, sem prometer resultado, com as referências
   à parte para a advogada.
-- **MCP `lexdb`**: `consultar_catalogo`, `consultar_precedentes`, `buscar_julgados`, `ler_julgado` e `conferir_citacoes`.
+- **MCP `lexdb`**: `consultar_catalogo`, `consultar_precedentes`, `buscar_julgados`, `ler_julgado`, `conferir_citacoes`, `ler_lei` e `buscar_leis`.
 
 O pacote não traz chave, token ou credencial. O acesso é por OAuth do host ou, no desenvolvimento local, por uma chave
 `lexdb_sk_` que o próprio usuário põe na configuração do host. O plugin não assina plano pelo usuário.

@@ -5,7 +5,7 @@ description: Pesquise jurisprudência brasileira pelo LexDB para uma questão ju
 
 # Pesquisar jurisprudência com o LexDB
 
-Ferramentas: `consultar_catalogo`, `consultar_precedentes`, `buscar_julgados`, `ler_julgado` e `conferir_citacoes` (o prefixo varia por host). Não invente
+Ferramentas: `consultar_catalogo`, `consultar_precedentes`, `buscar_julgados`, `ler_julgado`, `conferir_citacoes`, `ler_lei` e `buscar_leis` (o prefixo varia por host). Não invente
 ferramenta, filtro ou campo.
 
 ## O método
@@ -52,6 +52,42 @@ ferramenta, filtro ou campo.
    diferentes. Itens com `iguais` alto são ementa de modelo: uma posição só, com a contagem.
 9. **Saiba o que vincula quem** (abaixo).
 10. **Pare quando a questão estiver sustentada.** Mais buscas por citações equivalentes custam cota e contexto.
+
+## A lei: ler_lei e buscar_leis
+
+O LexDB serve a legislação federal (constituição, emendas, leis, decretos-leis, medidas provisórias, decretos), com o
+texto como o Planalto o publica e as redações anteriores de cada dispositivo. Estaduais e municipais não estão. Lei
+citada de memória não é fonte conferida: leia-a.
+
+- **Pelo nome, como se escreve na peça.** `ler_lei` com `referencias` (até 10 por chamada, uma consulta):
+  `"CLT art. 477 § 8º"`, `"art. 7º, parágrafo único, da LC 150"`, `"arts. 186 e 927 do CC"`. Só a norma (`"LC 150"`) traz a
+  ficha e o sumário. O `id` de uma resposta anterior também se pede. Apelido que o servidor não conhece volta
+  `nao_reconhecido` com sugestões: escolha entre elas, não adivinhe.
+- **Para se orientar ou ler em volta.** `ver: "sumario"` mostra a árvore da norma com a faixa de artigos; `ver: "entorno"`, a
+  seção que contém o dispositivo; `ver: "historico"`, todas as redações dele, com o intervalo e a lei que deu cada uma.
+  Esses três pedem uma referência só. O inciso vem com o caput na trilha; leia a trilha antes de concluir.
+- **Sem o número da lei.** `buscar_leis` com os termos da lei ou do instituto ("superendividamento", `"hora extraordinária"`),
+  na mesma sintaxe de `buscar_julgados`; `normas` restringe a uma ou mais leis ("LC 150") e `tipos` ao gênero. As
+  normas que casam pelo nome ou pela ementa vêm no topo. Ato de efeito concreto (crédito, denominação, nomeação) só
+  entra com `concretos`.
+- **A data do fato.** A redação que vale é a do dia do fato, não a de hoje. Mande `data` (AAAA-MM-DD, dia de Brasília) em
+  `ler_lei`, em `buscar_leis` e em `conferir_citacoes`; sem ela, é hoje, e a resposta diz a data usada. `na_data` conta
+  se a de hoje difere e se a trilha (o caput) tem outra redação. Norma que ainda não vigia naquele dia vem
+  `fora_da_vigencia`, e o servidor não troca de norma sozinho (o art. 85 do CPC/2015 não é o do CPC/1973). Norma
+  revogada que ainda rege o fato lê-se inteira, com quem a revogou e desde quando.
+- **Data incerta.** Quando a fonte não permite provar a redação do dia (vigência diferida, medida provisória), a
+  resposta traz `redacoes_possiveis`, cada uma com o que a sustenta, em vez de escolher uma. Leve as duas ao usuário e
+  diga de que fato da data depende a escolha.
+- **Situação não é vigência.** `situacao: sem_revogacao_expressa` quer dizer que nenhum ato da fonte a revoga; revogação
+  tácita e inconstitucionalidade não estão marcadas. As "Vide ADI nº…" do Planalto vêm em `notas`, literais: leia-as e
+  cite. Nunca escreva "vigente" como conclusão sobre a lei. Alteração publicada e ainda não consolidada pelo
+  Planalto vem avisada, com o texto da lei alteradora.
+- **Da lei aos julgados.** `aplicacoes` traz a `chave`, a contagem por tribunal e a granularidade (hoje, o artigo). Passe a
+  chave em `buscar_julgados` com `filtros.aplica` e `tribunais`. A remissão é por artigo: o parágrafo ou o inciso não
+  filtra, e a resposta avisa. Citar o artigo não é aplicá-lo; leia antes de afirmar.
+- **O que não achou.** `nao_encontrado` diz o ancestral que existe e os filhos ("o art. 477 tem §§ 1º a 10"), e às vezes o
+  fato histórico (renumeração). `sem_texto`: a norma está no cadastro, mas o Planalto não a publica em HTML; leia na
+  fonte oficial (`url`). Diga a cobertura; a busca vazia não prova que a lei não existe.
 
 ## Sigilo quando a pesquisa serve a um processo
 
@@ -160,7 +196,7 @@ sabe a todo momento que aquilo veio do LexDB e abre a fonte com um clique.
   só apareceu na busca: `ler_julgado` antes de mencioná-lo (conta uma consulta, como toda chamada) e use o `leitor`. Tema ou súmula sem página no LexDB: a
   marca leva a `url_oficial` do cadastro.
 - **Nunca o id ou outro código** na conversa: a marca é só a palavra LexDB, clicável.
-- Lei, e o que não veio do LexDB, não leva a marca.
+- Lei, e o que não veio do LexDB, não leva a marca; a lei lida em `ler_lei` se cita pelo dispositivo e pela redação ("art. 477, § 8º, da CLT, na redação da Lei 7.855/1989"), com o `url` do Planalto se o usuário pedir a fonte.
 - **Só na conversa.** Peça, sentença, decisão e texto para o cliente não levam a marca nem o link: lá vale a forma
   forense da citação.
 

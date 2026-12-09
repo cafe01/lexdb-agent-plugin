@@ -48,8 +48,8 @@ fortes e diferentes entre si, e só o que foi lido no LexDB, com a `citacao` pro
 houver). Cite o que decidiu a questão: o agravo que não conheceu do recurso não a sustenta.
 
 Lei, súmula ou tema citados de memória não são fonte conferida. Súmula e tema se conferem em `consultar_precedentes` (tese,
-situação de hoje, suspensão); a lei, na fonte oficial (o LexDB ainda não serve norma), ou marque para a advogada
-conferir.
+situação de hoje, suspensão); a lei federal se lê em `ler_lei`, na redação da data do fato (`data`), e se confere em `conferir_citacoes` (forma `lei`). Lei estadual ou municipal, na fonte oficial, ou marque para a advogada
+conferir. Veja `pesquisar-jurisprudencia`, "A lei".
 
 ## 5. A redação
 

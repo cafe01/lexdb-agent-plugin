@@ -32,7 +32,7 @@ criando conta, trocando chave ou assinando plano.
 
 ## Conferir a superfície
 
-As ferramentas são `consultar_catalogo`, `consultar_precedentes`, `buscar_julgados`, `ler_julgado` e `conferir_citacoes`. Se o host anunciar os nomes antigos (`catalogo`, `buscar`, `ler`, `conferir`, `precedentes`) ou outras (`pesquisa`,
+As ferramentas são `consultar_catalogo`, `consultar_precedentes`, `buscar_julgados`, `ler_julgado`, `conferir_citacoes`, `ler_lei` e `buscar_leis`. Se o host anunciar os nomes antigos (`catalogo`, `buscar`, `ler`, `conferir`, `precedentes`) ou outras (`pesquisa`,
 `historico`) ou outra assinatura, o plugin ou o servidor está desatualizado: oriente atualizar e recarregar o host;
 não adapte chamadas a um contrato antigo.
 
@@ -45,5 +45,5 @@ diga que veio vazio. Não invente resultado.
 ## Cota
 
 Toda chamada conta uma consulta; a que falha não conta. Em qualquer ferramenta contam a página seguinte por cursor, o
-resultado vazio, a mesma consulta repetida, `ler_julgado` e `consultar_catalogo`. Com a cota esgotada, o servidor recusa com `cota_esgotada` e o link de planos:
+resultado vazio, a mesma consulta repetida, `ler_julgado`, `ler_lei`, `buscar_leis` e `consultar_catalogo`. Com a cota esgotada, o servidor recusa com `cota_esgotada` e o link de planos:
 mostre o link e deixe a decisão com o usuário. Não contorne com outra conta nem com repetição automática.

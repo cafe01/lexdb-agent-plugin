@@ -14,7 +14,7 @@ marcado como estimativa, com o quadro ao lado: o juiz pede o que precisa para de
 decisão dele e complete a fundamentação com a lei, o contrato, a prova e o precedente que a sustentam. Fundamento só
 em princípio é frágil diante do órgão revisor; diga isso, uma vez, se for o caso.
 
-Ferramentas: `consultar_precedentes`, `conferir_citacoes`, `buscar_julgados`, `ler_julgado` e `consultar_catalogo`. O método de pesquisa é o de
+Ferramentas: `consultar_precedentes`, `conferir_citacoes`, `buscar_julgados`, `ler_julgado`, `ler_lei`, `buscar_leis` e `consultar_catalogo`. O método de pesquisa é o de
 `pesquisar-jurisprudencia` e a conferência de julgado é a de `conferir-citacoes`. Aqui está só o que o gabinete faz a
 mais.
 
@@ -88,9 +88,12 @@ que as partes invocaram, não só o precedente qualificado.
    fundamentos determinantes estão no voto condutor do caso-líder: `ler_julgado` pelo `id` com `consulta` nos termos da
    questão; o `ler_julgado` confirma o papel em `precedentes`. Sem `id`, o caso-líder não está no acervo: diga isso e indique
    a `url_oficial`.
-3. **Julgado comum.** `conferir_citacoes` o localiza; `ler_julgado` dá a ementa, o órgão, as datas e o dispositivo, que diz se decidiu
+3. **Lei invocada.** Cada dispositivo que as partes e a minuta citam se lê em `ler_lei` na redação do dia do fato (`data`) e se
+   confere em `conferir_citacoes`, forma `lei`; a redação de hoje pode não ser a que rege o fato. `sem_revogacao_expressa` não é
+   "vigente". Veja `pesquisar-jurisprudencia`, "A lei".
+4. **Julgado comum.** `conferir_citacoes` o localiza; `ler_julgado` dá a ementa, o órgão, as datas e o dispositivo, que diz se decidiu
    o mérito.
-4. **A minuta.** Leia-a no agente e marque cada item: enfrenta (cita e dá a razão de seguir ou afastar), só menciona,
+5. **A minuta.** Leia-a no agente e marque cada item: enfrenta (cita e dá a razão de seguir ou afastar), só menciona,
    ou não enfrenta.
 
 | Invocado | Por quem | O que a parte tira dele | Tese ou ementa, situação | Fundamento determinante (passagem lida) | Na minuta |
