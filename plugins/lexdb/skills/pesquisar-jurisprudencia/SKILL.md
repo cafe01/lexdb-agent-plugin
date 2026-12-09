@@ -5,34 +5,34 @@ description: Pesquise jurisprudência brasileira pelo LexDB para uma questão ju
 
 # Pesquisar jurisprudência com o LexDB
 
-Ferramentas: `catalogo`, `precedentes`, `buscar`, `ler` e `conferir` (o prefixo varia por host). Não invente
+Ferramentas: `consultar_catalogo`, `consultar_precedentes`, `buscar_julgados`, `ler_julgado` e `conferir_citacoes` (o prefixo varia por host). Não invente
 ferramenta, filtro ou campo.
 
 ## O método
 
 1. **Delimite e escolha os tribunais.** Escreva para você a questão, a parte, o tribunal do caso e a data de corte.
-   Chame `catalogo` uma vez por pesquisa: sem filtro dá uma linha por tribunal com o `ramo`; com `tribunais`, o
+   Chame `consultar_catalogo` uma vez por pesquisa: sem filtro dá uma linha por tribunal com o `ramo`; com `tribunais`, o
    recorte servido, quantos julgados têm data de julgamento e de publicação, e os campos servidos (órgão, relator,
    processo). Campo que um tribunal não serve não se filtra nem se confere ali. Tribunal fora do acervo não se prova
    por busca vazia.
-   `buscar` exige `filtros.tribunais`, e não há busca no acervo inteiro. Escolha antes de buscar:
+   `buscar_julgados` exige `filtros.tribunais`, e não há busca no acervo inteiro. Escolha antes de buscar:
    - o tribunal do caso;
    - os superiores do ramo: STJ na justiça estadual e na federal, TST no trabalho, TSE no eleitoral, STM no militar;
    - o STF.
 
    Para ver como decidem outros tribunais do mesmo ramo, nomeie-os também (os TJs, os TRFs ou os TRTs, pelo `ramo` do
-   `catalogo`). Cada tribunal a mais custa tempo; o ramo inteiro só quando a questão pede o panorama.
-2. **Comece pelo vinculante.** `precedentes` com `texto` nos termos da questão e `tribunais` (o superior do ramo e o
+   `consultar_catalogo`). Cada tribunal a mais custa tempo; o ramo inteiro só quando a questão pede o panorama.
+2. **Comece pelo vinculante.** `consultar_precedentes` com `texto` nos termos da questão e `tribunais` (o superior do ramo e o
    STF; o tribunal do caso para IRDR e IAC) traz súmulas e temas com tese, situação de hoje e suspensões; com `itens`,
    até 20 números numa consulta (`"Tema 1.046/STF"`, `"Súmula 435/STJ"`). Número sem tribunal não se resolve: o mesmo
-   número existe em tribunais diferentes. `buscar` com consulta também traz até três `precedentes` no topo.
+   número existe em tribunais diferentes. `buscar_julgados` com consulta também traz até três `precedentes` no topo.
    - Confira a `questao` contra a do caso; título parecido não é a mesma questão.
    - Leia o acórdão que fixou a tese pelo `id` do caso-líder em `processos`. Sem `id`, ele não está no acervo: use a
      `url_oficial`.
    - Use o precedente na situação que o cadastro dá: o cancelado, revisado ou superado se cita com o `sucessor`; o
      tema afetado com suspensão é a primeira coisa a dizer ao usuário, com o `alcance` como a fonte o escreve.
    - `nao_encontrado` vem com as fontes e o dia da fotografia: não prova que o precedente não existe.
-3. **Veja a distribuição antes de ler.** `buscar` com `limite: 0` devolve só `facetas` (tribunal, tipo, ano de
+3. **Veja a distribuição antes de ler.** `buscar_julgados` com `limite: 0` devolve só `facetas` (tribunal, tipo, ano de
    julgamento e de publicação, órgão, relator); `facetas: true` traz a distribuição junto com os itens. Elas contam
    documentos com todos os termos. Vá ao tribunal do caso e ao órgão que vai julgar: `filtros.orgaos` e
    `filtros.relatores` recortam pela pessoa ou pelo órgão, qualquer que seja a grafia. Para saber como a câmara ou o
@@ -43,8 +43,8 @@ ferramenta, filtro ou campo.
 5. **Leia focado** e confirme que a passagem é fundamento adotado (abaixo).
 6. **Procure o contrário, de propósito.** Uma busca com os termos da tese oposta (`-` para tirar o que polui), no
    mesmo tribunal e no superior. Divergência entre órgãos é informação, não ruído.
-7. **Confira cada citação antes de entregar.** Use a `citacao` que `ler` monta: ela traz número, órgão, relator e
-   as datas de julgamento e de publicação que o tribunal serve. Passe todas as citações da entrega por `conferir`,
+7. **Confira cada citação antes de entregar.** Use a `citacao` que `ler_julgado` monta: ela traz número, órgão, relator e
+   as datas de julgamento e de publicação que o tribunal serve. Passe todas as citações da entrega por `conferir_citacoes`,
    num lote, com o trecho entre aspas que você vai transcrever. Citação que não nasceu no LexDB (peça alheia,
    modelo antigo, memória do modelo) se confere com `conferir-citacoes`. Se não achar, diga "não encontrado no
    acervo" e a cobertura daquele tribunal, nunca "inexistente".
@@ -62,7 +62,7 @@ qualificação das partes (pessoa ou empresa), o número do processo do cliente,
 
 ## Cobertura antes de concluir ausência
 
-O `catalogo` diz, por tribunal, o período servido por data de julgamento e por data de publicação, que podem ser bem
+O `consultar_catalogo` diz, por tribunal, o período servido por data de julgamento e por data de publicação, que podem ser bem
 diferentes. Julgado publicado antes do início servido não está no acervo: é fora da cobertura, não "não encontrado".
 Diga isso ao usuário, para que uma citação verdadeira e antiga não pareça falsa.
 
@@ -87,18 +87,18 @@ Diga isso ao usuário, para que uma citação verdadeira e antiga não pareça f
   `(decisão OR decisões)`.
 - Muitos resultados pedem frase, menos tribunais ou filtro (`graus`, `tipos`, `orgaos`, `relatores`,
   `julgamento {de, ate}`, `publicacao {de, ate}`). Quem filtra por uma data só recebe julgados com aquela data
-  conhecida; o `catalogo` diz quantos a têm em cada tribunal. Poucos pedem
-  menos termos, `OR` ou mais tribunais do ramo. `ramos` não é filtro de `buscar`: o ramo serve para escolher as siglas. Paginar (`proximo_cursor`, até 500) quase nunca compensa: reformule.
+  conhecida; o `consultar_catalogo` diz quantos a têm em cada tribunal. Poucos pedem
+  menos termos, `OR` ou mais tribunais do ramo. `ramos` não é filtro de `buscar_julgados`: o ramo serve para escolher as siglas. Paginar (`proximo_cursor`, até 500) quase nunca compensa: reformule.
 - Casar só em `voto` ou `corpo` (`casou_em`) costuma ser citação incidental; prefira o que casa na ementa ou no
   dispositivo.
 
 ## Leia focado
 
-- `ler` sem `partes` traz ementa, dispositivo e o índice das `secoes` com o tamanho. Basta para decidir se serve.
+- `ler_julgado` sem `partes` traz ementa, dispositivo e o índice das `secoes` com o tamanho. Basta para decidir se serve.
   Traz também `precedentes` (de que o processo é caso-líder ou representativo), `remissoes`, `citado_por` e `avisos`.
-- Item de `buscar` ou `ler` com aviso ("cita … hoje cancelado", "afetado com suspensão") pede o precedente em
-  `precedentes` antes de citar o julgado pela tese.
-- `ler` com `consulta` devolve até cinco passagens, cada uma com `papel` e `posicao`. Para ler em volta, `ler` com
+- Item de `buscar_julgados` ou `ler_julgado` com aviso ("cita … hoje cancelado", "afetado com suspensão") pede o precedente em
+  `consultar_precedentes` antes de citar o julgado pela tese.
+- `ler_julgado` com `consulta` devolve até cinco passagens, cada uma com `papel` e `posicao`. Para ler em volta, `ler_julgado` com
   `posicao` (e `janela`, padrão 2000). `partes` (`relatorio`, `voto`, `voto_vencido`, `integra`…) só quando precisar dos
   fatos ou da razão de decidir; texto longo vem em `pagina`.
 - Fundamento adotado não é alegação de parte, transcrição de outro julgado nem voto vencido. O papel `voto_vencido`
@@ -146,7 +146,7 @@ use dois; se não, faça a revisão como uma passada separada, depois da minuta.
 
 - **A primeira** segue o método e redige. Entrega a minuta e uma lista: para cada citação, id do LexDB, tribunal,
   órgão, número, datas, a passagem lida e o que ela decide em uma linha.
-- **A segunda** recebe só a minuta e a lista, não o raciocínio. Passa a lista por `conferir`, lê cada passagem
+- **A segunda** recebe só a minuta e a lista, não o raciocínio. Passa a lista por `conferir_citacoes`, lê cada passagem
   para ver se é fundamento adotado, se o julgado decidiu o mérito e se enfrenta a questão, faz uma busca pelo
   contrário e devolve só as divergências.
 
@@ -156,8 +156,8 @@ Toda vez que a conversa mencionar um julgado, súmula, tema ou trecho que veio d
 `([LexDB](link))`: "o STJ admite o pedido superveniente (REsp 2.186.400/SP) ([LexDB](https://…/j/…))". Assim quem lê
 sabe a todo momento que aquilo veio do LexDB e abre a fonte com um clique.
 
-- O link do julgado é o campo `leitor` do `ler` (a página pública do julgado no site, que abre sem conta). Julgado que
-  só apareceu na busca: `ler` antes de mencioná-lo (é livre) e use o `leitor`. Tema ou súmula sem página no LexDB: a
+- O link do julgado é o campo `leitor` do `ler_julgado` (a página pública do julgado no site, que abre sem conta). Julgado que
+  só apareceu na busca: `ler_julgado` antes de mencioná-lo (conta uma consulta, como toda chamada) e use o `leitor`. Tema ou súmula sem página no LexDB: a
   marca leva a `url_oficial` do cadastro.
 - **Nunca o id ou outro código** na conversa: a marca é só a palavra LexDB, clicável.
 - Lei, e o que não veio do LexDB, não leva a marca.
@@ -175,6 +175,6 @@ prática e o que depende de informação que falta. Atue pela parte, se houver u
 - Para cada citado: tribunal, órgão, número, datas de julgamento e de publicação quando houver, o link do LexDB e o
   que decide, dizendo se decidiu o mérito. Não invente relator, endereço ou teor.
 - Diga o que o acervo não cobre. Ausência na busca não prova ausência na jurisprudência.
-- `buscar`, `conferir` e `precedentes` contam na cota, uma por chamada (a página seguinte, o vazio, a mesma consulta
-  repetida em 60 minutos, a chamada sem `tribunais`, que volta como erro, e o lote de `conferir` ou `precedentes` que
-  não acha nada não contam); `ler` e `catalogo` são livres.
+- Toda chamada conta uma consulta; a que falha não conta. Em qualquer ferramenta, a página seguinte, o vazio, a mesma consulta
+  repetida e a leitura de um julgado contam; não contam a chamada com erro (como a busca sem `tribunais`), a cota esgotada
+  e a falha do servidor.

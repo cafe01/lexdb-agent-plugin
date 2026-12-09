@@ -9,7 +9,7 @@ O trabalho: dizer, para cada julgado citado, se ele está no acervo, se os dados
 texto. É o uso na peça da outra parte (o que ela cita existe e diz isso?), na sentença, no modelo antigo do escritório e
 na revisão final da própria peça, em que relator e data de julgados parecidos se trocam.
 
-Ferramentas: `conferir`, `ler`, `buscar` e `catalogo` (o prefixo varia por host).
+Ferramentas: `conferir_citacoes`, `ler_julgado`, `buscar_julgados` e `consultar_catalogo` (o prefixo varia por host).
 
 ## 1. Extraia as citações
 
@@ -23,7 +23,7 @@ Leia o texto inteiro e liste cada referência a julgado, súmula ou tema, uma po
 Não corrija nada nesta fase. Citação repetida conta uma vez. Se forem muitas, diga quantas são e comece pelas que
 sustentam o pedido principal.
 
-## 2. Passe-as por `conferir`
+## 2. Passe-as por `conferir_citacoes`
 
 Em lotes de até 20, cada citação com os campos que a peça dá: `tribunal`, `processo`, `orgao`, `relator`,
 `data_julgamento` ou `data_publicacao`, `trecho`. O incidente ("AgInt no", "EDcl no") não entra no `processo`: o
@@ -46,22 +46,22 @@ A resposta, por citação:
   nada sobre a citação: classifique como "Fora da cobertura", nunca como suspeita.
 - Só o número, sem outro campo, lista os julgados do processo.
 
-Citação sem número, só com trecho: `conferir` procura a frase na ementa e no dispositivo do tribunal informado (até
-três por chamada). Fora disso, `buscar` no tribunal citado com termos distintivos da ementa transcrita e
+Citação sem número, só com trecho: `conferir_citacoes` procura a frase na ementa e no dispositivo do tribunal informado (até
+três por chamada). Fora disso, `buscar_julgados` no tribunal citado com termos distintivos da ementa transcrita e
 `julgamento {de, ate}` em volta da data. Termo parecido em outro processo não é o julgado citado.
 
 ## 3. Confira o conteúdo
 
-`conferir` confere o dado e a letra; o sentido é seu. Com o julgado achado, `ler` pelo id:
+`conferir_citacoes` confere o dado e a letra; o sentido é seu. Com o julgado achado, `ler_julgado` pelo id:
 
 - **A proposição**: leia ementa e dispositivo e, se preciso, a passagem do voto. O julgado decide o que a peça diz
   que ele decide? A passagem é fundamento adotado, não alegação de parte, transcrição de outro julgado ou voto
   vencido? O resultado foi o mesmo (provido, desprovido, parcialmente)?
 - **O peso**: o tribunal conheceu e decidiu o mérito, ou não conheceu (reexame de prova, falta de
   prequestionamento)? Agravo que não conhece não sustenta a tese, e citá-lo como se sustentasse é divergência.
-- **Súmula ou tema**: `conferir` diz se existe no cadastro, o enunciado ou a tese, a situação de hoje, a suspensão em
+- **Súmula ou tema**: `conferir_citacoes` diz se existe no cadastro, o enunciado ou a tese, a situação de hoje, a suspensão em
   vigor e se o trecho está no enunciado. A peça que cita como vigente o que está cancelado, revisado ou superado
-  diverge; a que cita tema afetado com suspensão leva o fato ao lado. Para a questão e o caso-líder, `precedentes`.
+  diverge; a que cita tema afetado com suspensão leva o fato ao lado. Para a questão e o caso-líder, `consultar_precedentes`.
   `nao_reconhecido` com `sem_tribunal`: repita com o tribunal.
 
 ## 4. Entregue um quadro
@@ -93,5 +93,5 @@ deixe outra mente conferir a peça sem o raciocínio de quem a escreveu: ela rec
 - Na conversa, todo julgado, tema ou súmula do LexDB vai com `([LexDB](link))`, nunca com id; nunca na peça ou na
   minuta. Regra na skill `pesquisar-jurisprudencia`, "Na conversa, a marca do LexDB com link".
 - Comece pelo resumo: quantas conferem, quantas divergem, quantas não foram achadas ou estão fora da cobertura.
-- Cada chamada de `conferir` e cada busca contam na cota (o lote em que nada foi achado não conta); `ler` e `catalogo`
-  são livres. Pare de procurar uma citação depois de duas ou três buscas bem formuladas e registre "não encontrado".
+- Toda chamada conta uma consulta; a que falha não conta. Cada `conferir_citacoes` e cada busca contam na cota, mesmo o lote em que
+  nada foi achado. Pare de procurar uma citação depois de duas ou três buscas bem formuladas e registre "não encontrado".

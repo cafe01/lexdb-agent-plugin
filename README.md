@@ -3,6 +3,13 @@
 Plugin `lexdb`: a conexão ao MCP do LexDB e as skills para pesquisar jurisprudência brasileira, ler os fundamentos e
 conferir as citações, para o advogado e para o gabinete. Claude e ChatGPT/Codex usam o mesmo conteúdo; os manifestos atendem a cada formato.
 
+## Versão 0.10.0-dev: os nomes novos e a contagem (172)
+
+As cinco ferramentas passam a se chamar `consultar_catalogo` (era `catalogo`), `buscar_julgados` (`buscar`),
+`ler_julgado` (`ler`), `consultar_precedentes` (`precedentes`) e `conferir_citacoes` (`conferir`), e as skills
+ensinam os nomes novos. Toda chamada que responde conta uma consulta, em qualquer ferramenta; a que falha não conta.
+Esta versão vai ao ar junto com o servidor: contra um servidor antigo, as chamadas não acham as ferramentas.
+
 ## Versão 0.9.0-dev: o gabinete pelo uso real
 
 As skills aprendidas com a primeira juíza usuária (dois julgamentos simulados em 05/12/2026, cível comum e juizado):
@@ -44,7 +51,7 @@ sobre o caso e a peça e, desde a 0.8.0-dev, o do gabinete sobre a decisão.
   agente; ao servidor vão só citações estruturadas e termos de busca. Entrega o quadro, não a decisão.
 - **`explicar-ao-cliente`**: o caso em linguagem comum, fiel aos documentos, sem prometer resultado, com as referências
   à parte para a advogada.
-- **MCP `lexdb`**: `catalogo`, `precedentes`, `buscar`, `ler` e `conferir`.
+- **MCP `lexdb`**: `consultar_catalogo`, `consultar_precedentes`, `buscar_julgados`, `ler_julgado` e `conferir_citacoes`.
 
 O pacote não traz chave, token ou credencial. O acesso é por OAuth do host ou, no desenvolvimento local, por uma chave
 `lexdb_sk_` que o próprio usuário põe na configuração do host. O plugin não assina plano pelo usuário.

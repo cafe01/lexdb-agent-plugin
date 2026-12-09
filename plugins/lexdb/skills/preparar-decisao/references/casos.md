@@ -27,7 +27,7 @@ usou nome e características dele, em primeiro grau no TJSP. A contestação ale
 contestação. O ato e a `url_oficial` vão junto, e a pergunta "sobrestar?" vai ao juiz. Depois, o IRDR 45/TJSP, com a
 suspensão local e a tese, e a relação entre os dois, que a anotação do STJ registra.
 
-**Quem revisa.** A câmara de direito privado que o gabinete indicar: `buscar` com `limite: 0`, `tribunais: ["TJSP"]`,
+**Quem revisa.** A câmara de direito privado que o gabinete indicar: `buscar_julgados` com `limite: 0`, `tribunais: ["TJSP"]`,
 `orgaos: [câmara]` e `aplica: ["Tema 1.289/STJ", "IRDR 45/TJSP"]`. Saem os números por ano e duas ou três ementas
 lidas, sem prever o resultado.
 
@@ -74,8 +74,8 @@ parte.
 a Súmula 603/STJ; o banco invoca o REsp 1.555.722/SP. A minuta julga procedente com base no CDC e não menciona nenhum
 dos dois.
 
-**As chamadas.** `precedentes` com `{"itens": ["Súmula 603/STJ"]}`; `conferir` com
-`{"citacoes": [{"tribunal": "STJ", "processo": "REsp 1.555.722/SP"}]}`, que lista os julgados do processo; `ler` do
+**As chamadas.** `consultar_precedentes` com `{"itens": ["Súmula 603/STJ"]}`; `conferir_citacoes` com
+`{"citacoes": [{"tribunal": "STJ", "processo": "REsp 1.555.722/SP"}]}`, que lista os julgados do processo; `ler_julgado` do
 acórdão de mérito.
 
 **O quadro.**
@@ -83,7 +83,7 @@ acórdão de mérito.
 | Invocado | Por quem | O que a parte tira dele | Situação | Na minuta |
 |---|---|---|---|---|
 | Súmula 603/STJ | autor | vedada a retenção do salário para pagar mútuo comum | `cancelado` desde 27/08/2018 (`fonte`: o DJe); a página oficial registra o cancelamento pela Segunda Seção ao julgar o REsp 1.555.722/SP | não enfrenta |
-| REsp 1.555.722/SP | réu | o que a ementa lida disser | julgado comum, Segunda Seção; ementa, datas e dispositivo pelo `ler` | não enfrenta |
+| REsp 1.555.722/SP | réu | o que a ementa lida disser | julgado comum, Segunda Seção; ementa, datas e dispositivo pelo `ler_julgado` | não enfrenta |
 
 O julgado do banco é o que cancelou a súmula do autor. O quadro os põe lado a lado, com a passagem do voto que
 fundamenta o cancelamento. Seguir a súmula exigiria enfrentar o cancelamento, e afastar o julgado exigiria a
@@ -98,9 +98,9 @@ pernoite e chegada ao destino turístico com cerca de 23 horas de atraso. A comp
 e diz que o Tema 1.396/STJ determinou "a suspensão nacional dos processos". A força maior alegada (meteorologia) é de
 outro trecho, posterior à perda da conexão.
 
-**A triagem.** `precedentes` com `{"itens": ["Tema 1.396/STJ", "Tema 1.417/STF"]}`. O alcance do 1.396 é "recursos
+**A triagem.** `consultar_precedentes` com `{"itens": ["Tema 1.396/STJ", "Tema 1.417/STF"]}`. O alcance do 1.396 é "recursos
 especiais ou agravos em recursos especiais em segunda instância e/ou no STJ": diverge do que a parte disse. O do 1.417
-vem genérico (art. 1.035, § 5º). `buscar` nas turmas recursais com `"Tema 1.417" suspensão` e `ler` com `consulta`
+vem genérico (art. 1.035, § 5º). `buscar_julgados` nas turmas recursais com `"Tema 1.417" suspensão` e `ler_julgado` com `consulta`
 achou a delimitação que elas aplicam: a suspensão alcança os casos de caso fortuito ou força maior (por exemplo,
 5000800-86.2026.8.08.0048, 4ª Turma Recursal, j. 13/10/2026). Com a cronologia, o fato gerador é operacional. O juiz
 decide.

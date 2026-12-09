@@ -47,7 +47,7 @@ contradiz. Procure de propósito o que a outra parte vai citar, para responder o
 fortes e diferentes entre si, e só o que foi lido no LexDB, com a `citacao` pronta (julgamento e publicação quando
 houver). Cite o que decidiu a questão: o agravo que não conheceu do recurso não a sustenta.
 
-Lei, súmula ou tema citados de memória não são fonte conferida. Súmula e tema se conferem em `precedentes` (tese,
+Lei, súmula ou tema citados de memória não são fonte conferida. Súmula e tema se conferem em `consultar_precedentes` (tese,
 situação de hoje, suspensão); a lei, na fonte oficial (o LexDB ainda não serve norma), ou marque para a advogada
 conferir.
 
@@ -83,7 +83,7 @@ Nunca complete a ementa de memória nem a resuma. Depois do bloco, uma frase lig
 
 - **Provas**: cada apoio decisivo do mapa aparece no argumento que depende dele, com o conteúdo e o efeito. Mencionar
   o documento em outro tópico não basta. Não atribua à prova mais do que ela diz.
-- **Citações**: todas, com `conferir-citacoes` (um lote de `conferir` cobre até 20). Relator e data de julgados parecidos se trocam. Se o host tiver
+- **Citações**: todas, com `conferir-citacoes` (um lote de `conferir_citacoes` cobre até 20). Relator e data de julgados parecidos se trocam. Se o host tiver
   subagentes, outra mente confere sem o raciocínio de quem redigiu.
 - **Pedidos**: do objetivo até o efeito final, cada etapa pedida; e o caminho inverso: cada pedido tem fundamento e cabe
   no ato e no estado dos autos.
