@@ -82,9 +82,10 @@ citada de memória não é fonte conferida: leia-a.
   tácita e inconstitucionalidade não estão marcadas. As "Vide ADI nº…" do Planalto vêm em `notas`, literais: leia-as e
   cite. Nunca escreva "vigente" como conclusão sobre a lei. Alteração publicada e ainda não consolidada pelo
   Planalto vem avisada, com o texto da lei alteradora.
-- **Da lei aos julgados.** `aplicacoes` traz a `chave`, a contagem por tribunal e a granularidade (hoje, o artigo). Passe a
-  chave em `buscar_julgados` com `filtros.aplica` e `tribunais`. A remissão é por artigo: o parágrafo ou o inciso não
-  filtra, e a resposta avisa. Citar o artigo não é aplicá-lo; leia antes de afirmar.
+- **Da lei aos julgados.** `aplicacoes` traz a `chave`, a contagem por tribunal e a granularidade (`inciso`). Passe a
+  chave em `buscar_julgados` com `filtros.aplica` e `tribunais`. A remissão vai até o inciso: peça o dispositivo que
+  importa ("art. 85, § 11, do CPC", "art. 5º, LXXIV, da CF"); o parágrafo e o caput trazem também os incisos deles; a
+  alínea é cortada no inciso, com aviso. Citar o dispositivo não é aplicá-lo; leia antes de afirmar.
 - **O que não achou.** `nao_encontrado` diz o ancestral que existe e os filhos ("o art. 477 tem §§ 1º a 10"), e às vezes o
   fato histórico (renumeração). `sem_texto`: a norma está no cadastro, mas o Planalto não a publica em HTML; leia na
   fonte oficial (`url`). Diga a cobertura; a busca vazia não prova que a lei não existe.
