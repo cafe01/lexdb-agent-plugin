@@ -1,0 +1,17 @@
+{
+  "name": "ives",
+  "version": "0.12.0-dev",
+  "description": "Jurisprudência brasileira e precedentes qualificados para o advogado e o gabinete: entender o caso, pesquisar, minutar, conferir citações, preparar a decisão e explicar ao cliente, com fontes do Ives.",
+  "author": {
+    "name": "Café"
+  },
+  "repository": "https://github.com/cafe01/ives-plugin",
+  "keywords": [
+    "jurisprudencia",
+    "pesquisa",
+    "direito-brasileiro",
+    "ives"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

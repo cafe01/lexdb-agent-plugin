@@ -1,18 +1,18 @@
 ---
-name: conectar-lexdb
-description: Conecte a conta LexDB e confira o acesso ao MCP quando o usuário pedir para começar a usar o LexDB ou resolver uma conexão sem autorização. A instalação do plugin já fornece o endereço do servidor.
+name: conectar-ives
+description: Conecte a conta Ives e confira o acesso ao MCP quando o usuário pedir para começar a usar o Ives ou resolver uma conexão sem autorização. A instalação do plugin já fornece o endereço do servidor.
 ---
 
-# Começar com o LexDB
+# Começar com o Ives
 
-O plugin declara o servidor MCP `lexdb`; o host dá o prefixo das ferramentas. Não peça ao usuário outro conector se o
+O plugin declara o servidor MCP `ives`; o host dá o prefixo das ferramentas. Não peça ao usuário outro conector se o
 plugin já está instalado.
 
 ## Conectar
 
 - Chame `consultar_catalogo` para conferir o acesso. Se o host pedir autorização, siga o fluxo OAuth dele: o usuário entra na
-  conta LexDB no navegador e aprova o acesso. No Claude Code, o usuário roda `/mcp` ou
-  `claude mcp login plugin:lexdb:lexdb`.
+  conta Ives no navegador e aprova o acesso. No Claude Code, o usuário roda `/mcp` ou
+  `claude mcp login plugin:ives:ives`.
 - **Nunca manipule credenciais.** Não peça senha, token, código ou chave na conversa, não leia nem escreva arquivos
   de credencial e não copie chave para arquivo do plugin. Se o usuário colar uma chave, diga para revogá-la em
   `/conta` e criar outra.
@@ -24,7 +24,7 @@ Nesta versão o servidor roda na máquina, em `http://127.0.0.1:<porta>/mcp` (a 
 ambos feitos pelo usuário:
 
 - **OAuth local**: o mesmo fluxo acima, contra o servidor local.
-- **Chave de API** `lexdb_sk_…`, criada em `/conta` do servidor local e posta pelo próprio usuário na configuração do
+- **Chave de API** `ives_sk_…`, criada em `/conta` do servidor local e posta pelo próprio usuário na configuração do
   host como `Authorization: Bearer`, fora da conversa.
 
 Se a chamada falhar por rede, o servidor não está rodando ou a porta é outra: diga isso. Erro de rede não se resolve

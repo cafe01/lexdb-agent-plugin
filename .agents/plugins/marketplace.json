@@ -1,9 +1,9 @@
 {
-  "name": "lexdb-agent-plugin",
+  "name": "ives",
   "plugins": [
     {
-      "name": "lexdb",
-      "source": { "source": "local", "path": "./plugins/lexdb" },
+      "name": "ives",
+      "source": { "source": "local", "path": "./plugins/ives" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_USE" },
       "category": "Productivity"
     }

@@ -18,9 +18,9 @@ export function endpoint(value) {
 
 export async function configure(root, value) {
   const url = endpoint(value);
-  const target = resolve(root, 'plugins/lexdb/.mcp.json');
+  const target = resolve(root, 'plugins/ives/.mcp.json');
   const config = JSON.parse(await readFile(target, 'utf8'));
-  config.mcpServers.lexdb.url = url;
+  config.mcpServers.ives.url = url;
   await writeFile(target, JSON.stringify(config, null, 2) + '\n');
   return url;
 }

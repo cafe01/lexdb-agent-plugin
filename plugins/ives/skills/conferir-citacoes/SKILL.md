@@ -1,6 +1,6 @@
 ---
 name: conferir-citacoes
-description: Confira as citações de jurisprudência de uma peça, sentença, parecer ou trecho colado — da própria advogada ou da outra parte — contra os julgados do LexDB, citação por citação. Use quando pedirem para conferir, checar ou validar julgados citados, ou ao revisar uma peça antes de protocolar.
+description: Confira as citações de jurisprudência de uma peça, sentença, parecer ou trecho colado — da própria advogada ou da outra parte — contra os julgados do Ives, citação por citação. Use quando pedirem para conferir, checar ou validar julgados citados, ou ao revisar uma peça antes de protocolar.
 ---
 
 # Conferir citações
@@ -93,7 +93,7 @@ Uma linha por citação, nesta ordem de gravidade:
 | **Lei em outra redação ou outro dispositivo** | `esta_em_outra_redacao` ou `esta_em_outro_dispositivo`: diga a redação certa da data e o endereço certo. |
 | **Confere** | Número, campos, trecho e proposição batem. |
 
-Para cada uma: a citação como está na peça, o link do LexDB e a `citacao` pronta quando achou, e a correção sugerida
+Para cada uma: a citação como está na peça, o link do Ives e a `citacao` pronta quando achou, e a correção sugerida
 quando divergir.
 
 **Nunca escreva "falso", "inexistente" ou "inventado".** O acervo é de acórdãos colegiados, a partir de certa data em
@@ -107,8 +107,8 @@ deixe outra mente conferir a peça sem o raciocínio de quem a escreveu: ela rec
 
 ## Na entrega
 
-- Na conversa, todo julgado, tema ou súmula do LexDB vai com `([LexDB](link))`, nunca com id; nunca na peça ou na
-  minuta. Regra na skill `pesquisar-jurisprudencia`, "Na conversa, a marca do LexDB com link".
+- Na conversa, todo julgado, tema ou súmula do Ives vai com `([Ives](link))`, nunca com id; nunca na peça ou na
+  minuta. Regra na skill `pesquisar-jurisprudencia`, "Na conversa, a marca do Ives com link".
 - Comece pelo resumo: quantas conferem, quantas divergem, quantas não foram achadas ou estão fora da cobertura.
 - Toda chamada conta uma consulta; a que falha não conta. Cada `conferir_citacoes` e cada busca contam na cota, mesmo o lote em que
   nada foi achado. Pare de procurar uma citação depois de duas ou três buscas bem formuladas e registre "não encontrado".

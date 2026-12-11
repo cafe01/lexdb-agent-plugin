@@ -13,12 +13,12 @@ export async function prepareLocal(root, value = 'http://127.0.0.1:4192/mcp') {
   await rm(target, { recursive: true, force: true });
   await mkdir(target, { recursive: true });
   for (const path of ['plugins', '.claude-plugin', '.agents']) await cp(resolve(root, path), resolve(target, path), { recursive: true });
-  const mcpPath = resolve(target, 'plugins/lexdb/.mcp.json');
+  const mcpPath = resolve(target, 'plugins/ives/.mcp.json');
   const mcp = JSON.parse(await readFile(mcpPath, 'utf8'));
-  mcp.mcpServers.lexdb.url = url.href;
+  mcp.mcpServers.ives.url = url.href;
   await writeFile(mcpPath, JSON.stringify(mcp, null, 2) + '\n');
   for (const platform of ['.claude-plugin', '.codex-plugin']) {
-    const path = resolve(target, 'plugins/lexdb', platform, 'plugin.json');
+    const path = resolve(target, 'plugins/ives', platform, 'plugin.json');
     const manifest = JSON.parse(await readFile(path, 'utf8'));
     if (!manifest.version.endsWith('-dev')) manifest.version += '-dev';
     await writeFile(path, JSON.stringify(manifest, null, 2) + '\n');

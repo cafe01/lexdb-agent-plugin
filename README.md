@@ -1,7 +1,13 @@
-# LexDB Agent Plugin
+# Ives Plugin
 
-Plugin `lexdb`: a conexão ao MCP do LexDB e as skills para pesquisar jurisprudência brasileira, ler os fundamentos e
+Plugin `ives`: a conexão ao MCP do Ives e as skills para pesquisar jurisprudência brasileira, ler os fundamentos e
 conferir as citações, para o advogado e para o gabinete. Claude e ChatGPT/Codex usam o mesmo conteúdo; os manifestos atendem a cada formato.
+
+## Versão 0.12.0-dev: o nome Ives (175)
+
+O produto passa a se chamar Ives. O repositório é `cafe01/ives-plugin`, o marketplace e o plugin se chamam `ives`, o
+servidor MCP declarado é `ives`, em `https://ives.ia.br/mcp`, e a skill `conectar-lexdb` passa a `conectar-ives`. As
+skills falam em Ives e a marca na conversa é `([Ives](link))`.
 
 ## Versão 0.11.0-dev: a legislação federal (172)
 
@@ -36,17 +42,16 @@ Esta versão acompanha a 167 do LexDB: o cadastro de precedentes qualificados (s
 suspensões), as remissões nos acórdãos e o gabinete como cliente. São cinco ferramentas: `catalogo`, `precedentes`,
 `buscar`, `ler` e `conferir`. O servidor registra as chamadas e o painel da conta mostra o histórico.
 
-**Ainda não há servidor público.** O MCP declarado em [`plugins/lexdb/.mcp.json`](plugins/lexdb/.mcp.json) é a
-bancada de testes na AWS, `https://lexdb-bancada.uaru-pound.ts.net/mcp`, alcançável só por quem está na tailnet
-(Tailscale). Para o servidor local do compose, use `npm run prepare:local -- http://127.0.0.1:4192/mcp`. O plugin não
-instala servidor, banco ou mineração. O endereço público entra quando houver servidor de produção.
+O MCP declarado em [`plugins/ives/.mcp.json`](plugins/ives/.mcp.json) é o servidor público,
+`https://ives.ia.br/mcp`. Para o servidor local do compose, use `npm run prepare:local -- http://127.0.0.1:4192/mcp`.
+O plugin não instala servidor, banco ou mineração.
 
 ## O que é instalado
 
 O servidor entrega fatos; as skills ensinam o ofício. Além do método de pesquisa, o plugin traz o trabalho do advogado
 sobre o caso e a peça e, desde a 0.8.0-dev, o do gabinete sobre a decisão.
 
-- **`conectar-lexdb`**: autorizar a conta pelo fluxo do host, conferir o catálogo e começar.
+- **`conectar-ives`**: autorizar a conta pelo fluxo do host, conferir o catálogo e começar.
 - **`pesquisar-jurisprudencia`**: o método de pesquisa (delimitar, começar pelo vinculante, ver a distribuição, escrever
   como o tribunal escreve, ler focado, procurar o contrário, conferir, citar pouco e forte, saber o que vincula quem,
   parar), as variantes do advogado e do juiz, o fluxo com duas mentes e a nota de pesquisa.
@@ -61,31 +66,31 @@ sobre o caso e a peça e, desde a 0.8.0-dev, o do gabinete sobre a decisão.
   agente; ao servidor vão só citações estruturadas e termos de busca. Entrega o quadro, não a decisão.
 - **`explicar-ao-cliente`**: o caso em linguagem comum, fiel aos documentos, sem prometer resultado, com as referências
   à parte para a advogada.
-- **MCP `lexdb`**: `consultar_catalogo`, `consultar_precedentes`, `buscar_julgados`, `ler_julgado`, `conferir_citacoes`, `ler_lei` e `buscar_leis`.
+- **MCP `ives`**: `consultar_catalogo`, `consultar_precedentes`, `buscar_julgados`, `ler_julgado`, `conferir_citacoes`, `ler_lei` e `buscar_leis`.
 
 O pacote não traz chave, token ou credencial. O acesso é por OAuth do host ou, no desenvolvimento local, por uma chave
-`lexdb_sk_` que o próprio usuário põe na configuração do host. O plugin não assina plano pelo usuário.
+`ives_sk_` que o próprio usuário põe na configuração do host. O plugin não assina plano pelo usuário.
 
 ## Instalar no Claude Code
 
 ```sh
-claude plugin marketplace add cafe01/lexdb-agent-plugin
-claude plugin install lexdb@lexdb-agent-plugin
-claude mcp login plugin:lexdb:lexdb
+claude plugin marketplace add cafe01/ives-plugin
+claude plugin install ives@ives
+claude mcp login plugin:ives:ives
 ```
 
-Para o checkout local, use o caminho absoluto no lugar de `cafe01/lexdb-agent-plugin`. As skills aparecem como
-`/lexdb:<nome>`, por exemplo `/lexdb:conferir-citacoes`.
+No Claude Code interativo, o mesmo é `/plugin marketplace add cafe01/ives-plugin` e `/plugin install ives@ives`.
+Para o checkout local, use o caminho absoluto no lugar de `cafe01/ives-plugin`. As skills aparecem como
+`/ives:<nome>`, por exemplo `/ives:conferir-citacoes`.
 
 ## Instalar no Codex
 
 ```sh
-codex plugin marketplace add cafe01/lexdb-agent-plugin
-codex plugin add lexdb@lexdb-agent-plugin
+codex plugin marketplace add cafe01/ives-plugin
+codex plugin add ives@ives
 ```
 
-Abra uma nova sessão depois de instalar. Clientes hospedados na nuvem (Claude web, ChatGPT web) não alcançam
-`127.0.0.1`: ficam para quando houver endereço público.
+Abra uma nova sessão depois de instalar.
 
 ## Desenvolvimento
 
@@ -94,7 +99,7 @@ Sem dependências de execução. Com Node:
 ```sh
 npm test
 claude plugin validate --strict .
-claude plugin validate --strict plugins/lexdb
+claude plugin validate --strict plugins/ives
 ```
 
 - `npm run configure -- URL` muda o destino declarado. Aceita HTTPS público ou loopback (`http://127.0.0.1:PORTA/mcp`);

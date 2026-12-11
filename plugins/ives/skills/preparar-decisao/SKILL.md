@@ -1,6 +1,6 @@
 ---
 name: preparar-decisao
-description: Trabalho do gabinete (juiz, desembargador, assessoria) sobre um processo, com o LexDB — triagem do que vincula e de tema afetado com suspensão, conferência das citações das duas partes, o quadro do que as partes invocaram e a minuta ainda não enfrentou (CPC, art. 489, § 1º, VI), como decide o órgão que revisa e o valor do dano moral pelo método bifásico. Use quando o pedido vier do gabinete ou falar em triagem, sobrestamento, prognóstico, valor da indenização, minuta de sentença, voto ou decisão. Entrega fatos e quadros, e prognóstico ou minuta quando pedidos; a decisão é do juiz.
+description: Trabalho do gabinete (juiz, desembargador, assessoria) sobre um processo, com o Ives — triagem do que vincula e de tema afetado com suspensão, conferência das citações das duas partes, o quadro do que as partes invocaram e a minuta ainda não enfrentou (CPC, art. 489, § 1º, VI), como decide o órgão que revisa e o valor do dano moral pelo método bifásico. Use quando o pedido vier do gabinete ou falar em triagem, sobrestamento, prognóstico, valor da indenização, minuta de sentença, voto ou decisão. Entrega fatos e quadros, e prognóstico ou minuta quando pedidos; a decisão é do juiz.
 ---
 
 # Preparar a decisão
@@ -144,8 +144,8 @@ Quando há pedido de dano moral, o gabinete quase sempre pergunta o valor. Use o
 
 ## Na entrega
 
-- Na conversa, todo julgado, tema ou súmula do LexDB vai com `([LexDB](link))`, nunca com id; nunca na peça ou na
-  minuta. Regra na skill `pesquisar-jurisprudencia`, "Na conversa, a marca do LexDB com link".
+- Na conversa, todo julgado, tema ou súmula do Ives vai com `([Ives](link))`, nunca com id; nunca na peça ou na
+  minuta. Regra na skill `pesquisar-jurisprudencia`, "Na conversa, a marca do Ives com link".
 - Abra com a suspensão, se houver; depois, o que mais pesa na decisão.
 - Cada fato do cadastro vai com a `url_oficial` e o dia da `fotografia`.
 - Toda chamada conta uma consulta; a que falha não conta. `consultar_precedentes` e `conferir_citacoes` contam uma por chamada, o lote inteiro.

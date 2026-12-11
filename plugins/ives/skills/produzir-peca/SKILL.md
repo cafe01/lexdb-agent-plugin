@@ -1,6 +1,6 @@
 ---
 name: produzir-peca
-description: Minute a peça processual encomendada pela advogada — inicial, contestação, réplica, recurso, contrarrazões, manifestação, petição intermediária — em favor da parte representada, com provas do caso e jurisprudência conferida no LexDB. Use quando pedirem para redigir, minutar ou escrever uma peça ou petição.
+description: Minute a peça processual encomendada pela advogada — inicial, contestação, réplica, recurso, contrarrazões, manifestação, petição intermediária — em favor da parte representada, com provas do caso e jurisprudência conferida no Ives. Use quando pedirem para redigir, minutar ou escrever uma peça ou petição.
 ---
 
 # Produzir a peça
@@ -44,7 +44,7 @@ conferida, consequência e pedido correspondente. É ferramenta de trabalho, nã
 
 Pesquise com `pesquisar-jurisprudencia`, na variante do advogado: a tese vem antes, e a pesquisa a sustenta ou
 contradiz. Procure de propósito o que a outra parte vai citar, para responder ou distinguir. Cite poucos julgados,
-fortes e diferentes entre si, e só o que foi lido no LexDB, com a `citacao` pronta (julgamento e publicação quando
+fortes e diferentes entre si, e só o que foi lido no Ives, com a `citacao` pronta (julgamento e publicação quando
 houver). Cite o que decidiu a questão: o agravo que não conheceu do recurso não a sustenta.
 
 Lei, súmula ou tema citados de memória não são fonte conferida. Súmula e tema se conferem em `consultar_precedentes` (tese,
@@ -92,8 +92,8 @@ Corrija o que encontrar. Essas conferências são do trabalho, não da revisora.
 
 ## Entrega
 
-- Na conversa, todo julgado, tema ou súmula do LexDB vai com `([LexDB](link))`, nunca com id; nunca na peça ou na
-  minuta. Regra na skill `pesquisar-jurisprudencia`, "Na conversa, a marca do LexDB com link".
+- Na conversa, todo julgado, tema ou súmula do Ives vai com `([Ives](link))`, nunca com id; nunca na peça ou na
+  minuta. Regra na skill `pesquisar-jurisprudencia`, "Na conversa, a marca do Ives com link".
 A minuta integral, num arquivo `.md` na pasta do caso (ou `.docx`, se a advogada pedir e o host souber gerar), e na
 conversa um resumo curto: a tese escolhida e por quê, os riscos que a peça enfrenta, e as **notas para a advogada —
 não protocolar**: marcadores a preencher, o que conferir na fonte oficial, decisões que são dela. Não declare a peça

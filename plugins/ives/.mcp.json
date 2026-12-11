@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ives": {
+      "type": "http",
+      "url": "https://ives.ia.br/mcp"
+    }
+  }
+}
