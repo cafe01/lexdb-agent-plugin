@@ -12,8 +12,8 @@ ferramenta, filtro ou campo.
 
 1. **Delimite e escolha os tribunais.** Escreva para você a questão, a parte, o tribunal do caso e a data de corte.
    Chame `consultar_catalogo` uma vez por pesquisa: sem filtro dá uma linha por tribunal com o `ramo`; com `tribunais`, o
-   recorte servido, quantos julgados têm data de julgamento e de publicação, e os campos servidos (órgão, relator,
-   processo). Campo que um tribunal não serve não se filtra nem se confere ali. Tribunal fora do acervo não se prova
+   recorte servido, quantos julgados têm data de julgamento e de publicação, e os campos servidos (processo e as duas
+   datas). Campo que um tribunal não serve não se filtra nem se confere ali. Tribunal fora do acervo não se prova
    por busca vazia.
    `buscar_julgados` exige `filtros.tribunais`, e não há busca no acervo inteiro. Escolha antes de buscar:
    - o tribunal do caso;
@@ -33,18 +33,18 @@ ferramenta, filtro ou campo.
      tema afetado com suspensão é a primeira coisa a dizer ao usuário, com o `alcance` como a fonte o escreve.
    - `nao_encontrado` vem com as fontes e o dia da fotografia: não prova que o precedente não existe.
 3. **Veja a distribuição antes de ler.** `buscar_julgados` com `limite: 0` devolve só `facetas` (tribunal, tipo, ano de
-   julgamento e de publicação, órgão, relator); `facetas: true` traz a distribuição junto com os itens. Elas contam
-   documentos com todos os termos. Vá ao tribunal do caso e ao órgão que vai julgar: `filtros.orgaos` e
-   `filtros.relatores` recortam pela pessoa ou pelo órgão, qualquer que seja a grafia. Para saber como a câmara ou o
-   relator do caso decide, filtre por eles. `filtros.aplica` (`"Tema 1.046/STF"`, `"art. 489 do CPC"`) traz os julgados
-   que citam o precedente ou o artigo, e a faceta `remissao` diz o que mais é citado ali. Citar não é aplicar: o
-   julgado pode afastar o precedente; leia antes de afirmar.
+   julgamento e de publicação); `facetas: true` traz a distribuição junto com os itens. Elas contam documentos com
+   todos os termos. Relator e órgão julgador não são filtro nem faceta: os nomes estão no texto de cada julgado, como o
+   tribunal os escreveu. Para saber como a câmara ou o relator do caso decide, busque no tribunal do caso, leia os
+   julgados e veja no texto quem julgou. `filtros.aplica` (`"Tema 1.046/STF"`, `"art. 489 do CPC"`) traz os julgados que
+   citam o precedente ou o artigo. Citar não é aplicar: o julgado pode afastar o precedente; leia antes de afirmar.
 4. **Escreva como o tribunal escreve** (abaixo).
 5. **Leia focado** e confirme que a passagem é fundamento adotado (abaixo).
 6. **Procure o contrário, de propósito.** Uma busca com os termos da tese oposta (`-` para tirar o que polui), no
    mesmo tribunal e no superior. Divergência entre órgãos é informação, não ruído.
-7. **Confira cada citação antes de entregar.** Use a `citacao` que `ler_julgado` monta: ela traz número, órgão, relator e
-   as datas de julgamento e de publicação que o tribunal serve. Passe todas as citações da entrega por `conferir_citacoes`,
+7. **Confira cada citação antes de entregar.** Use a `citacao` que `ler_julgado` monta: ela traz o tribunal, o número e
+   as datas de julgamento e de publicação que o tribunal serve. Órgão e relator, quando a citação os pede, vêm do texto
+   do julgado, como o tribunal os escreveu. Passe todas as citações da entrega por `conferir_citacoes`,
    num lote, com o trecho entre aspas que você vai transcrever. Citação que não nasceu no Ives (peça alheia,
    modelo antigo, memória do modelo) se confere com `conferir-citacoes`. Se não achar, diga "não encontrado no
    acervo" e a cobertura daquele tribunal, nunca "inexistente".
@@ -122,7 +122,7 @@ Diga isso ao usuário, para que uma citação verdadeira e antiga não pareça f
   vem ao fim.
 - Singular e plural irregulares não se juntam: `("dano moral" OR "danos morais")`,
   `(decisão OR decisões)`.
-- Muitos resultados pedem frase, menos tribunais ou filtro (`graus`, `tipos`, `orgaos`, `relatores`,
+- Muitos resultados pedem frase, menos tribunais ou filtro (`graus`, `tipos`, `processo`, `aplica`, `cita`,
   `julgamento {de, ate}`, `publicacao {de, ate}`). Quem filtra por uma data só recebe julgados com aquela data
   conhecida; o `consultar_catalogo` diz quantos a têm em cada tribunal. Poucos pedem
   menos termos, `OR` ou mais tribunais do ramo. `ramos` não é filtro de `buscar_julgados`: o ramo serve para escolher as siglas. Paginar (`proximo_cursor`, até 500) quase nunca compensa: reformule.
@@ -209,8 +209,9 @@ referência junto à afirmação que sustentam; os contrapontos e as distinçõe
 prática e o que depende de informação que falta. Atue pela parte, se houver uma, sem esconder o que a contraria.
 
 - Separe o que foi lido do que só apareceu na busca; este não é autoridade conferida.
-- Para cada citado: tribunal, órgão, número, datas de julgamento e de publicação quando houver, o link do Ives e o
-  que decide, dizendo se decidiu o mérito. Não invente relator, endereço ou teor.
+- Para cada citado: tribunal, órgão (do texto do julgado), número, datas de julgamento e de publicação quando houver,
+  o link do Ives e o que decide, dizendo se decidiu o mérito. Não invente relator, endereço ou teor: o que o texto
+  lido não diz não entra.
 - Diga o que o acervo não cobre. Ausência na busca não prova ausência na jurisprudência.
 - Toda chamada conta uma consulta; a que falha não conta. Em qualquer ferramenta, a página seguinte, o vazio, a mesma consulta
   repetida e a leitura de um julgado contam; não contam a chamada com erro (como a busca sem `tribunais`), a cota esgotada

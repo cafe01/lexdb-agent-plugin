@@ -74,6 +74,8 @@ solto. É a forma da quase totalidade das peças e sentenças:
 4. **A referência**, no padrão de cada tribunal. TJES: `(TJES, 1ª Câmara Cível, AGRAVO DE INSTRUMENTO,
    50031520620228080000, Des. JULIO CESAR COSTA DE OLIVEIRA, JULGADO em 22/06/2022)`. STJ: `(REsp n. 2.186.400/SP,
    relatora Ministra Nancy Andrighi, Terceira Turma, julgado em 17/6/2025, DJEN de 27/6/2025.)`.
+   A `citacao` do Ives traz o tribunal, o número e as datas; órgão e relator saem do texto do julgado lido (o
+   cabeçalho, a assinatura do voto), como o tribunal os escreveu, nunca de memória.
 
 No `.md`, o bloco vai como citação (`>`), com `**<u>…</u>**` no destaque; no `.docx`, recuo de 4 cm. Se o acervo
 não tiver a ementa inteira, busque-a na fonte oficial; não achando, marque `[EMENTA INTEGRAL A CONFERIR]` nas notas.

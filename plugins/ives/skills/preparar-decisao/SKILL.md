@@ -23,7 +23,7 @@ mais.
 As peças, a minuta e os dados das partes ficam no agente. Ao servidor vão só:
 
 - números de precedente, em `consultar_precedentes.itens` (`"Tema 1.289/STJ"`);
-- citações estruturadas, em `conferir_citacoes`: tribunal, número do julgado citado, órgão, relator, datas e o trecho que a
+- citações estruturadas, em `conferir_citacoes`: tribunal, número do julgado citado, relator, datas e o trecho que a
   peça atribui a ele, entre aspas;
 - termos de busca jurídicos, escritos como o tribunal escreve.
 
@@ -91,8 +91,8 @@ que as partes invocaram, não só o precedente qualificado.
 3. **Lei invocada.** Cada dispositivo que as partes e a minuta citam se lê em `ler_lei` na redação do dia do fato (`data`) e se
    confere em `conferir_citacoes`, forma `lei`; a redação de hoje pode não ser a que rege o fato. `sem_revogacao_expressa` não é
    "vigente". Veja `pesquisar-jurisprudencia`, "A lei".
-4. **Julgado comum.** `conferir_citacoes` o localiza; `ler_julgado` dá a ementa, o órgão, as datas e o dispositivo, que diz se decidiu
-   o mérito.
+4. **Julgado comum.** `conferir_citacoes` o localiza; `ler_julgado` dá a ementa, as datas e o dispositivo, que diz se decidiu
+   o mérito, e o texto diz o órgão e o relator, como o tribunal os escreveu.
 5. **A minuta.** Leia-a no agente e marque cada item: enfrenta (cita e dá a razão de seguir ou afastar), só menciona,
    ou não enfrenta.
 
@@ -105,18 +105,20 @@ superação, e a redação é do juiz.
 ## (d) Quem revisa
 
 O órgão que julga o recurso contra a decisão (a câmara ou a turma do tribunal, a turma do superior) o gabinete sabe;
-se não, pergunte. `buscar_julgados` com `limite: 0`, os `tribunais` e `filtros.orgaos` desse órgão e os termos da questão: as
-facetas dão a distribuição por ano e por `remissao`. Com `filtros.aplica` (`["Tema 1.289/STJ"]`), os acórdãos do órgão
-que citam o precedente. Leia alguns antes de afirmar como o órgão decide: citar não diz se aplicou ou afastou.
+se não, pergunte. `buscar_julgados` com `limite: 0`, o tribunal dele (e `graus`) e os termos da questão: as facetas dão
+a distribuição por ano. O órgão não é filtro nem faceta: está no texto de cada julgado, e é lendo que se separa o que
+aquela câmara ou turma julgou. Com `filtros.aplica` (`["Tema 1.289/STJ"]`), os acórdãos que citam o precedente. Leia
+alguns antes de afirmar como o órgão decide: citar não diz se aplicou ou afastou.
 Entregue números e duas ou três ementas lidas. Não preveja o resultado do recurso.
 
 ## (e) O valor (dano moral)
 
 Quando há pedido de dano moral, o gabinete quase sempre pergunta o valor. Use o método bifásico:
 
-1. **Valor-base do grupo de casos.** No órgão revisor, `buscar_julgados` com os termos do fato (`"perda de conexão" pernoite`,
-   `"material cirúrgico" negativa`) e `filtros.orgaos` ou `graus`, desde a data que importa. Leia três a cinco ementas
-   e anote, de cada uma, o fato que pesou e o valor fixado ou mantido. Entregue a faixa, com o processo, o órgão e a data
+1. **Valor-base do grupo de casos.** No tribunal do órgão revisor, `buscar_julgados` com os termos do fato (`"perda de conexão" pernoite`,
+   `"material cirúrgico" negativa`) e `graus`, desde a data que importa (`julgamento {de}`). Leia três a cinco ementas,
+   de preferência do próprio órgão revisor (o texto diz quem julgou), e anote, de cada uma, o fato que pesou e o valor
+   fixado ou mantido. Entregue a faixa, com o processo, o órgão e a data
    de cada valor. Valor que só aparece na busca, sem leitura, não entra.
 2. **Circunstâncias do caso.** Liste as que agravam e as que atenuam, cada uma com a referência nos autos (duração,
    gravidade, assistência prestada, o que se perdeu, conduta da parte depois do fato). Tese vinculante sobre dano moral

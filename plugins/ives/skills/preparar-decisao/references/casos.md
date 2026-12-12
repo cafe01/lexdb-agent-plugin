@@ -28,8 +28,8 @@ contestação. O ato e a `url_oficial` vão junto, e a pergunta "sobrestar?" vai
 suspensão local e a tese, e a relação entre os dois, que a anotação do STJ registra.
 
 **Quem revisa.** A câmara de direito privado que o gabinete indicar: `buscar_julgados` com `limite: 0`, `tribunais: ["TJSP"]`,
-`orgaos: [câmara]` e `aplica: ["Tema 1.289/STJ", "IRDR 45/TJSP"]`. Saem os números por ano e duas ou três ementas
-lidas, sem prever o resultado.
+`graus: ["segundo_grau"]` e `aplica: ["Tema 1.289/STJ", "IRDR 45/TJSP"]`. Saem os números por ano; dos julgados lidos, os
+da câmara (o texto diz quem julgou) dão duas ou três ementas, sem prever o resultado.
 
 **Contraste de alcance.** O Tema 1.116/STJ (consignado de pessoa analfabeta) também está `afetado_suspensao`, mas o
 alcance é "dos recursos especiais e agravos em recurso especial". Num processo em primeiro grau, o relatório transcreve
@@ -59,9 +59,10 @@ esse texto e não diz que o processo está suspenso, nem que não está.
 ```
 
 - O cadastro dá o REsp 1.763.462/MG como caso-líder do Tema 1.000/STJ, relator Paulo de Tarso Sanseverino,
-  julgamento em 09/06/2021, pela Segunda Seção. Com o acórdão no acervo, relator e órgão vêm `diverge`; sem ele,
-  `nao_encontrado`, e o cadastro já mostra a divergência. A peça apresenta como julgado de turma o caso-líder de um
-  repetitivo.
+  julgamento em 09/06/2021, pela Segunda Seção. Com o acórdão no acervo, o relator citado não está no texto
+  (`nao_verificavel`) e o órgão não se confere: `ler_julgado` mostra no texto o relator e a Segunda Seção, e a
+  divergência se aponta com a passagem lida. Sem ele, `nao_encontrado`, e o cadastro já mostra a divergência. A peça
+  apresenta como julgado de turma o caso-líder de um repetitivo.
 - A Súmula 372/STJ, que a contestação também invoca, confere (vigente). Ela segue para o quadro do art. 489: o
   Tema 1.000 trata da exibição sob o CPC/2015.
 

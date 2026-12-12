@@ -25,18 +25,22 @@ sustentam o pedido principal.
 
 ## 2. Passe-as por `conferir_citacoes`
 
-Em lotes de até 20, cada citação com os campos que a peça dá: `tribunal`, `processo`, `orgao`, `relator`,
-`data_julgamento` ou `data_publicacao`, `trecho`. O incidente ("AgInt no", "EDcl no") não entra no `processo`: o
+Em lotes de até 20, cada citação com os campos que a peça dá: `tribunal`, `processo`, `relator`,
+`data_julgamento` ou `data_publicacao`, `trecho` (o `orgao` pode ir, mas não se confere). O incidente ("AgInt no", "EDcl no") não entra no `processo`: o
 número localiza o processo, e a data citada escolhe o julgado dentro dele. Data que a peça não diz se é de julgamento
 ou de publicação: mande como a mais provável pelo estilo da citação ("j." é julgamento, "DJe" é publicação).
 Súmula e tema vão em `precedente` (`"Súmula 603/STJ"`, `"Tema 1.000/STJ"`), com o tribunal no texto e o `trecho` quando a
 peça transcreve o enunciado ou a tese.
 
 A resposta, por citação:
-- **`achou`** com o `julgado`: cada campo citado volta `confere`, `diverge` (com o valor do acervo) ou
-  `nao_verificavel` (o tribunal não serve aquele campo); o trecho volta está no texto, com diferenças (com a passagem
-  real) ou não está no texto que temos, e `so_ementa` quando o acervo só tem a ementa.
-- **`achou` sem `julgado`**: o processo está no acervo, mas nenhum julgado dele tem o que a peça cita; o campo vem
+- **`achou`** com o `julgado`: cada data citada volta `confere`, `diverge` (com o valor do acervo) ou
+  `nao_verificavel` (o tribunal não serve aquela data). O relator é procurado no texto do julgado, como o tribunal o
+  escreveu: `confere` quando o nome está lá; `nao_verificavel` quando não está, o que não é divergência (o texto que
+  temos pode não trazer o nome). O órgão não se confere: se importar, leia-o no texto com `ler_julgado`. O trecho é
+  procurado exato, só a formatação pode variar (espaços, quebras de linha, caixa, aspas, hífens): volta está no texto
+  ou não está no texto que temos (uma palavra trocada basta), e `so_ementa` quando o acervo só tem a ementa. Trecho que
+  não está: leia o julgado e ache a frase verdadeira antes de apontar o erro.
+- **`achou` sem `julgado`**: o processo está no acervo, mas nenhum julgado dele tem a data que a peça cita; a data vem
   `diverge` com os valores dos julgados que existem, e `outros` os lista. Pode ser erro da citação ou um julgado do
   processo que o acervo não tem: leia os `outros` antes de concluir.
 - **`ambiguo`**: mais de um julgado do processo serve; `outros` os lista. Leia e escolha pelo que a peça afirma.
@@ -86,12 +90,12 @@ Uma linha por citação, nesta ordem de gravidade:
 
 | Situação | Quando |
 |---|---|
-| **Diverge** | Achou, e um campo, o trecho, a proposição ou o peso não bate. Diga o que a peça diz e o que o julgado diz. |
+| **Diverge** | Achou, e uma data, o trecho, a proposição ou o peso não bate. Diga o que a peça diz e o que o julgado diz. Relator fora do texto não é, por si, divergência: leia o julgado. |
 | **Precedente cancelado ou suspenso** | Súmula ou tema que o cadastro dá por cancelado, revisado, superado ou afetado com suspensão, com a data e o sucessor. |
 | **Não encontrado no acervo** | Dentro da cobertura, e as buscas não acharam. Diga o que foi tentado. |
 | **Fora da cobertura** | Tribunal ou período que o acervo não serve. |
 | **Lei em outra redação ou outro dispositivo** | `esta_em_outra_redacao` ou `esta_em_outro_dispositivo`: diga a redação certa da data e o endereço certo. |
-| **Confere** | Número, campos, trecho e proposição batem. |
+| **Confere** | Número, datas, trecho e proposição batem. |
 
 Para cada uma: a citação como está na peça, o link do Ives e a `citacao` pronta quando achou, e a correção sugerida
 quando divergir.
